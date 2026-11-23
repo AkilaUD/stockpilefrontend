@@ -33,10 +33,10 @@ export default async function DataDeletionInstructionsPage({
         <p className="type-body leading-relaxed text-ink-muted">
           {t("body")} —{" "}
           <a
-            href="mailto:support@stockpile.lk"
+            href="mailto:support@appareldotz.com"
             className="font-medium text-ink-accent underline decoration-from-font underline-offset-2 transition-colors duration-instant ease-standard hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            support@stockpile.lk
+            support@appareldotz.com
           </a>
         </p>
       </div>

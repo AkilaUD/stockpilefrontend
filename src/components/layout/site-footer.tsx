@@ -51,7 +51,7 @@ function SocialGlyph({ name }: { name: SocialName }) {
 }
 
 const GROUP_SPAN: Record<string, string> = {
-  stockpileGroup: "md:col-span-3",
+  brandGroup: "md:col-span-3",
   companyGroup: "md:col-span-2",
   supportGroup: "md:col-span-3",
 };
@@ -62,13 +62,13 @@ export async function SiteFooter() {
   const year = new Date().getUTCFullYear();
 
   return (
-    <footer className="mt-auto border-t border-line bg-surface-elevated text-ink">
+    <footer data-surface="dark" className="mt-auto border-t-4 border-t-brand-primary bg-surface-inverse text-ink">
       <div className="shell-public pt-14 pb-10">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Image
-              src="/brand/stockpile-logo-ink.png"
-              alt="Stockpile.lk"
+              src="/brand/appareldotz-logo-yellow-white-dot.png"
+              alt="ApparelDotz"
               width={300}
               height={73}
               className="h-8 w-auto"

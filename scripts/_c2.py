@@ -1,0 +1,11 @@
+import pathlib
+p=pathlib.Path('src/messages/en.json'); t=p.read_text(encoding='utf-8')
+t=t.replace('Current register — newest entries','Newest materials')
+t=t.replace('Search the live catalogue — or take entries straight from the sheet beside this page.','Search the live catalogue — or add items straight from the newest materials on this page.')
+t=t.replace('Sell through the order book','Sell through Stockpile')
+t=t.replace("Stockpile is Sri Lanka's construction-materials order book. Build your materials list once",'Build your materials list once')
+p.write_text(t,encoding='utf-8')
+p=pathlib.Path('src/messages/si.json'); t=p.read_text(encoding='utf-8')
+t=t.replace('වත්මන් ලේඛනය — නවතම ඇතුළත් කිරීම්','අලුත්ම ද්‍රව්‍ය')
+p.write_text(t,encoding='utf-8')
+print('ok')

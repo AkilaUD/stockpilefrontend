@@ -22,13 +22,15 @@ export default async function NotFound() {
   return (
     <main id="main-content" className="flex flex-1 items-center py-16">
       <div className="shell-public">
-        <Image
-          src="/brand/stockpile-logo-ink.png"
-          alt="Stockpile.lk"
-          width={300}
-          height={73}
-          className="h-9 w-auto"
-        />
+        <span className="inline-flex rounded-md bg-surface-inverse px-3 py-2">
+          <Image
+            src="/brand/appareldotz-logo-white-yellow-dot.png"
+            alt="ApparelDotz"
+            width={300}
+            height={73}
+            className="h-9 w-auto"
+          />
+        </span>
 
         <p className="type-label mt-12">{notFound("eyebrow")}</p>
         <h1 className="type-display-lg mt-4">{notFound("title")}</h1>

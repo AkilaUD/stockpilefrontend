@@ -23,13 +23,42 @@ export async function generateMetadata({
   return { title: t("title"), description: t("lede") };
 }
 
+const ENTITLEMENT_LABELS: Record<string, string> = {
+  freeAdvertising: "Free advertising product/services",
+  supplierLogin: "Supplier log in",
+  trackingUpdate: "Tracking update",
+  boostPerDay: "Boost",
+  websiteCreation: "Website creation",
+  dedicatedPerson: "One dedicated person",
+  orderFollowUp: "Local and overseas order follow up",
+  backOffice: "Back office",
+  directCalls: "Direct customer calls",
+  productUploads: "Product uploads",
+  socialAds: "Social media ads",
+  googleAds: "Google ads",
+  detailedReports: "Detailed report",
+  whatsappNotifications: "WhatsApp notifications",
+  supportHours: "Customer support",
+  transactionFees: "Transaction fees",
+};
+
 function entitlementLabel(plan: Plan, key: string): string | null {
   const row = plan.entitlements.find((e) => e.key === key);
   if (!row) return null;
-  if (row.unlimited) return `${key}: unlimited`;
-  if (row.limit != null) return `${key}: ${row.limit}`;
-  if (row.value) return `${key}: ${row.value}`;
-  return key;
+  const base = ENTITLEMENT_LABELS[key] ?? key;
+  if (row.unlimited) return `${base}: unlimited`;
+  if (row.limit != null) return `${base}: ${row.limit}`;
+  if (row.value) {
+    if (key === "boostPerDay") return `Boost ${row.value} per day`;
+    if (key === "websiteCreation") {
+      return row.value === "free" ? "Website - free" : `New website creation - ${row.value}`;
+    }
+    if (key === "freeAdvertising") return "Free advertising product/services";
+    if (key === "backOffice") return `Back office - ${row.value}`;
+    if (key === "orderFollowUp") return "Local and overseas order follow up";
+    return `${base}: ${row.value}`;
+  }
+  return base;
 }
 
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -52,7 +81,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <div className="measure-editorial space-y-3">
         <p className="type-body text-ink-muted">{t("sublede")}</p>
         {useLive && (
-          <p className="inline-flex items-start gap-2 rounded-sm border border-line bg-surface-recessed/50 px-3 py-2 type-body-sm text-ink-muted">
+          <p className="inline-flex items-start gap-2 rounded-md border border-line bg-surface-recessed/50 px-3 py-2 type-body-sm text-ink-muted">
             <FileText className="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden />
             {t("liveHint")}
           </p>

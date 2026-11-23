@@ -4,7 +4,7 @@
     "mainNavigation": "Main navigation",
     "mobileDockNavigation": "Mobile quick navigation",
     "userMenu": "Account menu",
-    "mostSearchedDescription": "Top searched products on Stockpile, linking to their categories",
+    "mostSearchedDescription": "Top searched apparel products and services on ApparelDotz, linking to their categories",
     "languageSwitcher": "Language",
     "footer": "Site information",
     "breadcrumb": "Breadcrumb",
@@ -99,7 +99,7 @@
     "workspace": "My workspace",
     "supplierDesk": "Supplier desk",
     "settings": "Settings",
-    "help": "Help",
+    "help": "Strategic partners",
     "admin": "Administration",
     "language": "Language",
     "languageEnglish": "English",
@@ -108,12 +108,12 @@
     "switchToSinhala": "Switch to Sinhala",
     "localeEnShort": "EN",
     "localeSiShort": "සිංහල",
-    "utilityTagline": "Construction Material Procurement Platform",
-    "shopByDepartment": "Shop By Department",
-    "allDepartments": "All Departments",
-    "getQuotes": "Get Quotes",
-    "howItWorks": "How It Works",
-    "news": "News",
+    "utilityTagline": "Impossible to possibilities",
+    "shopByDepartment": "Supplier list",
+    "allDepartments": "All suppliers",
+    "getQuotes": "Suppliers",
+    "howItWorks": "Ware house solutions",
+    "news": "Our webs",
     "pricing": "Pricing",
     "aboutUs": "About Us",
     "supplierBenefits": "Supplier Benefits",
@@ -135,58 +135,59 @@
     "menu": "Menu",
     "searchPlaceholder": "I''m looking for…",
     "searchSubmit": "Search",
-    "viewAllDepartments": "View All"
+    "viewAllDepartments": "View all"
   },
   "footer": {
-    "tagline": "Business-to-business procurement for construction materials in Sri Lanka.",
+    "tagline": "1st Apparel supplier base in the world — we cater only for apparel related materials and services. We convert impossibles to reality.",
     "contactGroup": "Contact Us",
-    "stockpileGroup": "Stockpile",
+    "stockpileGroup": "ApparelDotz",
     "companyGroup": "Company",
     "supportGroup": "Support",
-    "ownerLine": "A product of Construction Trade Technologies (Pvt) Ltd.",
-    "hours": "Monday–Saturday 9am–5pm",
+    "ownerLine": "ApparelDotz.com — apparel materials and services marketplace.",
+    "hours": "27×7",
     "phoneLabel": "011-xxx-xxxx (Click to Show)",
-    "email": "info@stockpile.lk",
+    "email": "info@appareldotz.com",
     "rights": "All rights reserved.",
     "termsNote": "Use of this site is subject to Terms Of Use.",
-    "copyright": "© {year} Stockpile, Construction Trade Technologies (Pvt) Ltd.",
+    "copyright": "© {year} ApparelDotz.",
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "brandGroup": "ApparelDotz"
   },
   "home": {
     "meta": {
-      "title": "Construction Material Procurement Platform",
-      "description": "Find construction material, compare quotations and order from verified Sri Lankan suppliers on one platform."
+      "title": "World 1st Apparel supplier Base",
+      "description": "Find apparel related suppliers and services, compare quotations and place orders on ApparelDotz.com."
     },
     "hero": {
-      "headline": "Send one RFQ. Get quotes from multiple suppliers.",
-      "lede": "Stop calling five suppliers for one price. Build your materials list once — Sri Lankan suppliers quote against it, you compare price and lead time side by side, then order.",
-      "bannerCta": "Learn how Stockpile works",
-      "bannerAlt": "Construction materials warehouse with steel, cement and timber",
+      "headline": "World 1st Apparel supplier Base",
+      "lede": "We support you to find apparel related suppliers and services. Build your materials list with global vendors with competitive prices.",
+      "bannerCta": "Learn how ApparelDotz works",
+      "bannerAlt": "Apparel materials and sewing capacity across global vendors",
       "rfqCta": "Request a quote",
       "supplierCta": "Join as a supplier",
-      "browseCta": "Browse materials",
-      "proofLine": "Free for buyers · One request, many quotes · Order only when a quote fits",
-      "flowLabel": "1 RFQ → multiple quotes → 1 order"
+      "browseCta": "Browse products and services",
+      "proofLine": "Free for buyers · Apparel materials and services · Order when a quote fits",
+      "flowLabel": "World 1st Apparel supplier Base"
     },
     "departments": {
-      "title": "Every material on the job, one atlas",
-      "lede": "Browse the live departments contractors actually search — from steel and cement to finishing and services.",
-      "imageAlt": "Construction material samples laid out like an atlas",
+      "title": "Shop by Materials or services",
+      "lede": "Browse fabric, trims, packing, machines, services and open capacities — filters on every box.",
+      "imageAlt": "Apparel materials and services catalogue",
       "subcategories": "{count} subcategories",
       "browse": "Browse"
     },
     "benefits": {
-      "title": "Why buyers build their list on Stockpile",
+      "title": "Why buyers build their list on ApparelDotz",
       "lede": "The phone-around is replaced by one desk: one request out, competing quotes back, a clear comparison, and an order when you are ready.",
       "imageAlt": "Contractor reviewing quotations on site",
       "cta": "Start your RFQ",
       "items": [
         {
-          "title": "One RFQ, many quotes",
-          "body": "Send your list or BOQ once. It is routed to suppliers whose products match, so you stop repeating the same call."
+          "title": "Add your materials or services",
+          "body": "Build your materials list with global vendors with competitive prices — one place for apparel related needs."
         },
         {
           "title": "Compare like-for-like",
@@ -204,7 +205,7 @@
       "example": {
         "title": "How a comparison looks",
         "note": "Example only — your quotes show real supplier names and prices",
-        "item": "GI steel box bar × 100 lengths",
+        "item": "Cotton jersey fabric × 500 kg",
         "supplier": "Supplier",
         "unitPrice": "Unit price",
         "leadTime": "Lead time",
@@ -213,8 +214,8 @@
       }
     },
     "supplierValue": {
-      "title": "Contractors are already building lists. Quote the ones that match you.",
-      "lede": "Register, list what you stock, and receive project requirements matched to your products — filtered and sent straight to your desk.",
+      "title": "Buyers are already building lists. Quote the ones that match you.",
+      "lede": "Register, publish your products or services, and receive requests matched to what you offer.",
       "imageAlt": "Supplier loading steel sections for delivery",
       "cta": "Register as a supplier",
       "pricingCta": "See supplier plans",
@@ -229,12 +230,12 @@
       "helpLabel": "Visit the help centre",
       "items": [
         {
-          "q": "What is Stockpile?",
-          "a": "Sri Lanka's construction-material procurement platform. Buyers search a live catalogue, send one request for quotation (RFQ), compare supplier quotes, and order — all on one desk."
+          "q": "What is ApparelDotz?",
+          "a": "ApparelDotz is your complete solution for finding and trading apparel materials and services. We connect buyers with suppliers to find the right products, get quotations and place orders easily."
         },
         {
           "q": "How does an RFQ work?",
-          "a": "Build your list (or describe your BOQ), add quantities and notes, and submit once. Stockpile routes it to suppliers whose products match; their quotes arrive in your workspace."
+          "a": "Build your list, add quantities and notes, and submit once. ApparelDotz routes it to suppliers whose products or services match; their quotes arrive in your workspace."
         },
         {
           "q": "Does it cost buyers anything?",
@@ -255,25 +256,25 @@
       ]
     },
     "finalCta": {
-      "title": "Your next materials list could be quoted by morning tea.",
-      "lede": "Build the list once, let suppliers compete for it, and order with the comparison in front of you.",
+      "title": "Ready to get best prices for products and services",
+      "lede": "Build your materials list with global vendors with competitive prices, then order with the comparison in front of you.",
       "rfqCta": "Request a quote",
-      "browseCta": "Browse materials"
+      "browseCta": "Browse products and services"
     },
     "workflow": {
       "title": "From entered line to open order",
-      "lede": "The same path your workspace and supplier desk already run — no invented steps.",
+      "lede": "ApparelDotz is your complete solution for finding and trading apparel materials and services.",
       "cta": "Start an RFQ",
       "steps": [
         {
           "label": "Search",
-          "title": "Find materials",
-          "body": "Browse departments or search the live catalogue of products and suppliers."
+          "title": "Find the supplier/Services",
+          "body": "Browse departments or search the live catalogue of apparel products and services."
         },
         {
-          "label": "RFQ",
-          "title": "Send one request",
-          "body": "Submit quantities and notes once. Stockpile routes the request to matching suppliers."
+          "label": "Publish",
+          "title": "Publish your products or services",
+          "body": "Submit quantities and notes once. ApparelDotz routes the request to matching suppliers."
         },
         {
           "label": "Quotes",
@@ -282,8 +283,8 @@
         },
         {
           "label": "Compare",
-          "title": "Line up offers",
-          "body": "Compare quotes side by side, then accept the offer that fits the job."
+          "title": "Find order for my products or services",
+          "body": "Compare quotes side by side, then accept the offer that fits."
         },
         {
           "label": "Order",
@@ -310,17 +311,18 @@
     "stats": {
       "products": "Products",
       "suppliers": "Suppliers",
-      "departments": "Departments",
-      "categories": "Categories"
+      "departments": "Ware house capacity",
+      "categories": "Open sewing capacities",
+      "openOrderQtys": "Open order qtys"
     },
     "mostSearched": {
       "title": "Most Searched Products",
-      "t1": "GI & Steel Box Bar",
-      "t2": "GI & Steel Pipes",
-      "t3": "Chain Link Fences",
-      "t4": "Aluminium Cladding",
-      "t5": "PVC Eco Board",
-      "t6": "Kempas"
+      "t1": "Fabric",
+      "t2": "Trims",
+      "t3": "Packing",
+      "t4": "Machines",
+      "t5": "Services",
+      "t6": "Thread shop"
     },
     "featured": {
       "title": "Newest products",
@@ -334,9 +336,9 @@
       "products": "products"
     },
     "becomeSupplier": {
-      "title": "Let Stockpile help you increase your construction profits by streamlining your proposals.",
-      "lede": "Receive project requirements that match your products — filtered, sorted and sent straight to you.",
-      "cta": "Stockpile For Suppliers",
+      "title": "Are you a supplier or service provider? Choose a plan.",
+      "lede": "Publish your products or services and find orders that match what you offer.",
+      "cta": "ApparelDotz For Suppliers",
       "pricingCta": "See Pricing"
     },
     "newestProducts": {
@@ -350,11 +352,11 @@
     "ledger": {
       "folio": "Folio No. 001 — Materials Ledger",
       "folioOpen": "Open — buyer copy",
-      "headline": "Send one RFQ. Get quotes from multiple suppliers.",
-      "lede": "Stockpile is Sri Lanka's construction-materials order book. Build your materials list once, send it as a single request for quotation, and compare the returns side by side before anything becomes an order.",
-      "searchHint": "Search the live catalogue — or take entries straight from the sheet beside this page.",
-      "startList": "Start your materials list",
-      "browse": "Browse all materials",
+      "headline": "World 1st Apparel supplier Base",
+      "lede": "Build your materials list with global vendors with competitive prices. Send one request, compare returns, then order.",
+      "searchHint": "Search the live catalogue — or add items straight from products and services on this page.",
+      "startList": "Build your materials list",
+      "browse": "Browse all products and services",
       "folioNote": "Counts are read live from the catalogue. Stock is always a state, never a quantity.",
       "sheetFolio": "Sheet A",
       "sheetTitle": "Current entries — newest first",
@@ -367,22 +369,22 @@
       "inList": "On your list",
       "builder": {
         "folio": "Sheet B",
-        "title": "Your materials list",
+        "title": "Add your materials or services",
         "meta": "{count} lines",
-        "searchLabel": "Find a material",
-        "searchPlaceholder": "Search cement, steel, fittings...",
+        "searchLabel": "Find a material or service",
+        "searchPlaceholder": "Search fabric, trims, packing, machines...",
         "searching": "Searching the catalogue...",
         "noResults": "No catalogue entries match. Add a blank line and describe it — suppliers can still quote it.",
         "empty": "Your list is empty. Search above, add entries from the sheets on this page, or open a blank line and describe the material yourself.",
         "addBlank": "Add a blank line",
         "colEntry": "No.",
-        "colMaterial": "Material",
+        "colMaterial": "Material / Service",
         "colQty": "Qty",
         "colUnit": "Unit",
-        "colCategory": "Department",
+        "colCategory": "Category",
         "colActions": "Actions",
         "specification": "Specification",
-        "descriptionPlaceholder": "Material description",
+        "descriptionPlaceholder": "Material or service description",
         "specificationPlaceholder": "Grade, size, standard... (optional)",
         "duplicate": "Duplicate line",
         "subtotal": "Indicative subtotal",
@@ -397,14 +399,14 @@
     },
     "index": {
       "folio": "Index No. 002",
-      "title": "Materials index",
+      "title": "Materials and services index",
       "meta": "{count} departments",
       "subcategories": "{count} subcategories"
     },
     "register": {
       "folio": "Sheet C",
-      "title": "Current register — newest entries",
-      "viewAll": "View all materials",
+      "title": "Newest products and services",
+      "viewAll": "View all products",
       "moq": "MOQ {count}",
       "lead": "{count}-day lead"
     },
@@ -417,12 +419,12 @@
       "locationPending": "Location on profile",
       "products": "{count} products",
       "tabFolio": "Supplier entry",
-      "tabTitle": "Sell through the order book",
-      "tabBody": "Open a supplier account to receive matched RFQs, return quotations, and trade under a verified profile.",
+      "tabTitle": "Sell through ApparelDotz",
+      "tabBody": "Open a supplier account to publish products or services, receive matched requests, and trade under a verified profile.",
       "tabCta": "Open a supplier account",
       "pricingCta": "See supplier plans",
       "plateNo": "Plate 03",
-      "plateAlt": "Construction materials stored in a supplier yard",
+      "plateAlt": "Apparel materials ready for dispatch",
       "plateCaption": "Material awaiting dispatch — illustrative plate. Supplier details always come from live profiles."
     },
     "annex": {
@@ -433,9 +435,9 @@
     "closing": {
       "folio": "Open entry",
       "state": "Awaiting your list",
-      "title": "Your first entry is still blank.",
-      "lede": "Add the materials, send one RFQ, and let the suppliers write the next lines.",
-      "startCta": "Start your materials list",
+      "title": "Ready to get best prices for products and services",
+      "lede": "Add your materials or services, send one request, and let vendors connect with you.",
+      "startCta": "Build your materials list",
       "suppliersCta": "Browse suppliers"
     }
   },
@@ -446,7 +448,7 @@
     "quotations": {
       "title": "Quotations & Estimations",
       "subtitle": "Quotes in 3 simple steps.",
-      "lede": "Send us your list of items or BOQ. We''ll dispatch it to our network of Sri Lankan suppliers — they quote you directly. Free, always.",
+      "lede": "Send us your list of items. We''ll dispatch it to our network of apparel suppliers — they quote you directly. Free, always.",
       "steps": [
         {
           "label": "You send",
@@ -466,7 +468,7 @@
       ],
       "onlineCta": "Send your RFQ online",
       "emailLabel": "Email it to",
-      "email": "rfq@stockpile.lk",
+      "email": "rfq@appareldotz.com",
       "orLabel": "OR",
       "uploadLabel": "Upload your RFQ document",
       "freeBadge": "FREE",
@@ -478,20 +480,20 @@
       "uploadCta": "Upload your RFQ"
     },
     "howItWorks": {
-      "title": "How It Works",
-      "lede": "Stockpile is your complete solution for finding and trading construction material. We connect buyers with suppliers to find the right products, get quotations and place orders easily.",
+      "title": "How it works",
+      "lede": "ApparelDotz is your complete solution for finding and trading apparel materials and services. We connect buyers with suppliers to find the right products, get quotations and place orders easily.",
       "buyersTitle": "For Buyers",
-      "buyersBody": "Are you an Architect, Consultant, Contractor, Developer or just looking to find construction material? Click below to see how Stockpile can help you.",
-      "buyersCta": "Stockpile for Buyers",
+      "buyersBody": "Looking for apparel related materials or services? Click below to see how ApparelDotz can help you.",
+      "buyersCta": "ApparelDotz for Buyers",
       "suppliersTitle": "For Suppliers",
-      "suppliersBody": "Are you a supplier of construction materials or services? Click below to see how Stockpile can work for you.",
-      "suppliersCta": "Stockpile for Suppliers"
+      "suppliersBody": "Are you a supplier or service provider of apparel materials and services? Click below to see how ApparelDotz can work for you.",
+      "suppliersCta": "ApparelDotz for Suppliers"
     },
     "supplierBenefits": {
-      "title": "Stockpile For Suppliers",
-      "eyebrow": "STOCKPILE FOR SUPPLIERS",
+      "title": "ApparelDotz For Suppliers",
+      "eyebrow": "APPARELDOTZ FOR SUPPLIERS",
       "lede": "Never miss out on any project requirements ever again.",
-      "intro": "When Stockpile receives a requirement, we filter them to match your products, and send the request straight to you so that you don''t have to waste valuable time and resources anymore.",
+      "intro": "When ApparelDotz receives a requirement, we filter them to match your products, and send the request straight to you so that you don''t have to waste valuable time and resources anymore.",
       "cards": [
         {
           "title": "Submit quotations instantly",
@@ -503,7 +505,7 @@
         },
         {
           "title": "Close The Sale",
-          "body": "Once an order is submitted verify the buyer's PO to meet your internal business requirements. Keep the client updated as you process the order."
+          "body": "Once an order is submitted verify the buyer''s PO to meet your internal business requirements. Keep the client updated as you process the order."
         }
       ],
       "moreTitle": "What else?",
@@ -514,7 +516,7 @@
         },
         {
           "title": "No Transaction Fees.",
-          "body": "Stockpile does not charge a transaction fee like most platforms. Your profits are all yours."
+          "body": "ApparelDotz does not charge a transaction fee like most platforms. Your profits are all yours."
         },
         {
           "title": "Supplier Insights",
@@ -530,14 +532,14 @@
         }
       ],
       "partnersEyebrow": "OUR PARTNERED BUYERS",
-      "ctaTitle": "Ready to make your life easier? Call 0114-222-555 or register below.",
+      "ctaTitle": "Ready to get best prices for products and services? Register below.",
       "ctaBody": "One of our experts will help you get started.",
       "registerCta": "Register As A Supplier",
       "pricingCta": "See Pricing"
     },
     "pricing": {
       "title": "Pricing",
-      "lede": "Are you a supplier? Choose a monthly plan that works for you.",
+      "lede": "Are you a supplier or service provider? Choose a plan.",
       "sublede": "Select one of three subscription plans tailored to get your products to the right buyers, or get one customized to your needs.",
       "perMonth": "/month",
       "tiers": [
@@ -545,49 +547,47 @@
           "name": "Starter",
           "price": "Rs. 10,000",
           "features": [
-            "Direct Customer Calls",
-            "Up to 100 Calls",
-            "Product Uploads - 5",
-            "Supplier Login",
-            "M-F 9am-5pm Customer Support"
+            "Free advertising product/services",
+            "Supplier log in",
+            "Tracking update",
+            "Boost $1 per day",
+            "New website creation - $150"
           ]
         },
         {
           "name": "Standard",
           "price": "Rs. 15,000",
           "features": [
-            "Direct Customer Calls",
-            "Up to 200 Calls",
-            "Socialmedia Ads - Basic",
-            "Google Ads - Standard",
-            "Detailed Report",
-            "Product Uploads - 5",
-            "Supplier Login",
-            "M-F 9am-5pm Customer Support"
+            "Free advertising product/services",
+            "Supplier log in",
+            "Tracking update",
+            "Boost $1 per day",
+            "New website creation - $100",
+            "One dedicated person",
+            "Local and overseas order follow up"
           ]
         },
         {
           "name": "Enterprise",
           "price": "Rs. 20,000",
           "features": [
-            "Direct Customer Calls",
-            "Unlimited Calls",
-            "Socialmedia Ads - Advanced",
-            "Google Ads - Advanced",
-            "Detailed Report",
-            "Product Uploads - 10",
-            "Whatspp Notifications",
-            "Supplier Login",
-            "M-F 9am-5pm Customer Support"
+            "Free advertising product/services",
+            "Supplier log in",
+            "Tracking update",
+            "Boost $0.5 per day",
+            "Website - free",
+            "One dedicated person",
+            "Local and overseas order follow up",
+            "Back office - if required"
           ]
         }
       ],
       "customName": "Customized",
       "customBody": "Need more benefits? We can customize a package for your requirements.",
-      "customEmail": "info@stockpile.lk",
+      "customEmail": "info@appareldotz.com",
       "customPhone": "0114-222-555",
       "callCta": "Call us to sign up today 0114-222-555",
-      "learnMore": "Click HERE to learn how Stockpile can help your business.",
+      "learnMore": "Click HERE to learn how ApparelDotz can help your business.",
       "registerCta": "Register As A Supplier",
       "liveHint": "Plans below are loaded from the live subscription catalogue. Payment is by invoice or operator confirmation — there is no card form on this page.",
       "manualBilling": "Billing is manual / invoice. After you register as a supplier, subscribe from the supplier desk.",
@@ -597,28 +597,28 @@
     "about": {
       "title": "About Us",
       "subtitle": "Discover. Compare. Negotiate. Purchase.",
-      "tagline": "Stockpile: The efficient way to construction material procurement.",
+      "tagline": "ApparelDotz: World 1st Apparel supplier base.",
       "body": [
-        "Stockpile is built as a complete procurement platform that caters to construction companies and industry professionals by providing an interface to get bulk pricing, view product specifications and place orders for construction material and building supplies including kitchen, sanitary, and plumbing accessories, ironmongery, waterproofing, admixtures, roofing, flooring, electrical fixtures, and more.",
-        "Stockpile provides, contractors, developers, architects, and consultants access to the best choices of construction material available in the market along with transparent price tags. This, in turn, will make comparisons and the decision-making process that much simple and the material procurement process — significantly fast.",
-        "Exclusively available for bulk purchases, the construction material on this platform is carefully selected to equip construction professionals from the point of laying the foundation to completing the interiors of a building. We are committed to continuously improving your experience onsite and contributing towards efficient project management, time saving, and of course better profits.",
-        "Stockpile is a venture of Construction Trade Technologies (pvt) Ltd., established in 2021. The company combines our experience in the construction industry with our foundations in automation and information technology. Our collaboration with the Young Constructors' Forum (YCF), a forum established to voice and discuss the concerns of the next generation of engineers and constructors of Sri Lanka, gave us insights into the critical concerns and practical problems faced in the construction industry. Subsequently, we analyzed the entire life cycle of material procurement and developed Stockpile to reduce inefficiencies and solve problems by making incremental improvements in each step in the process of finding stock, liaising with vendors, and purchasing material for construction."
+        "ApparelDotz.com is the first apparel supplier base in the world — we cater only for apparel related materials and services. We convert impossibles to reality.",
+        "We support you to find apparel related suppliers and services. Buyers build materials lists with global vendors at competitive prices; suppliers publish products or services and find matching orders.",
+        "From fabric, trims, packing and machines to warehouse capacity, open sewing capacities, back offices in Sri Lanka, factory for sale, thread shop, ERP support, and finance and taxation — ApparelDotz connects the apparel trade in one place.",
+        "Place to update required materials and services. The vendors can connect with the customers. 27×7 on ApparelDotz.com."
       ],
-      "closing": "Save time and build efficiently by discovering, comparing, and purchasing construction material on a single platform, curated exclusively for you."
+      "closing": "Ready to get best prices for products and services — discover, compare, and order on ApparelDotz."
     },
     "contact": {
       "title": "Contact Us",
       "questionsTitle": "For Any Questions",
-      "questionsEmail": "info@stockpile.lk",
+      "questionsEmail": "info@appareldotz.com",
       "quotesTitle": "Need Quotations from our Suppliers?",
-      "quotesEmail": "rfq@stockpile.lk",
+      "quotesEmail": "rfq@appareldotz.com",
       "callTitle": "To Call",
       "callBody": "Click the call button on the product or category pages.",
       "hqTitle": "Head Quarters (We do not sell any products here)",
       "hqAddress": "132 Old Kotte Road, Welikada, Rajagiriya",
       "workTitle": "Work With Us",
       "workBody": "Check our vacancies:",
-      "workLink": "Stockpile Careers",
+      "workLink": "ApparelDotz Careers",
       "getInTouchTitle": "Get In Touch",
       "emailUs": "Email us at",
       "callUs": "Call us on"
@@ -626,30 +626,30 @@
     "terms": {
       "title": "Terms Of Use",
       "body": [
-        "These Terms of Use (\"Agreement\") is an electronic record in terms of Electronic Transactions Act, No. 19 of 2006 and rules thereunder as applicable and the any other provisions pertaining to electronic records in various statutes as amended by the Electronics Transactions Act, No. 19 of 2006. All users of Stockpile.lk are bound by these Terms of Use.",
-        "Stockpile.lk (hereinafter referred to as \"Stockpile\", \"Site\", \"us\" and \"we\") is a platform which seeks to connect customers and suppliers. Customers may obtain, and sellers may provide, product information, quotations, and other product specifications. Stockpile facilitates its users to communicate in doing business with one another. The Site is owned and operated by Construction Trade Technologies (Private) Limited (hereinafter referred to as \"CTT\"). These Terms of Use shall be updated from time to time by Stockpile, without any prior notice to you, and you hereby agree to bound by these Terms of Use as amended.",
-        "Users will be required to create an account with Stockpile, in order to access certain services offered by us. In doing so, you may be required to provide corporate and/or personal information to complete the creation of an account, and may also be contacted by us in verifying your identity. Upon creating an account with Stockpile, you will be provided a User ID and Password. You are solely responsible for maintaining the confidentiality and security of your User ID, password, and any other account details and related corporate/private information.",
+        "These Terms of Use (\"Agreement\") is an electronic record in terms of Electronic Transactions Act, No. 19 of 2006 and rules thereunder as applicable and the any other provisions pertaining to electronic records in various statutes as amended by the Electronics Transactions Act, No. 19 of 2006. All users of ApparelDotz.com are bound by these Terms of Use.",
+        "ApparelDotz.com (hereinafter referred to as \"ApparelDotz\", \"Site\", \"us\" and \"we\") is a platform which seeks to connect customers and suppliers. Customers may obtain, and sellers may provide, product information, quotations, and other product specifications. ApparelDotz facilitates its users to communicate in doing business with one another. The Site is owned and operated by ApparelDotz (hereinafter referred to as \"CTT\"). These Terms of Use shall be updated from time to time by ApparelDotz, without any prior notice to you, and you hereby agree to bound by these Terms of Use as amended.",
+        "Users will be required to create an account with ApparelDotz, in order to access certain services offered by us. In doing so, you may be required to provide corporate and/or personal information to complete the creation of an account, and may also be contacted by us in verifying your identity. Upon creating an account with ApparelDotz, you will be provided a User ID and Password. You are solely responsible for maintaining the confidentiality and security of your User ID, password, and any other account details and related corporate/private information.",
         "Customers will be able to peruse the materials and/or other items which are listed by Suppliers, and may choose to communicate with Suppliers in obtaining quotations for any required Products.",
-        "Construction Trade Technologies (Private) Limited grants you permission to view and use this Site for your own personal use, provided that you agree to and accept without modification terms and conditions set forth herein. Your use of this Site constitutes your agreement and acceptance without modification of the terms and conditions set forth herein. You may not copy (except as required for printing quotations and for taking printouts of individual pages where so permitted), distribute, transmit, display, modify, perform, reproduce, publish, license, create derivative works from, transfer or sell any information, material, software, products or services from this Site.",
-        "Stockpile and CTT merely operate as service providers by connecting Users using the Site. Stockpile and CTT make no representation about the suitability of the Products available on this Site for any purpose. All such Products are provided by Suppliers, without warranty of any kind (express or implied) by Stockpile or CTT, including all implied warranties and conditions of merchantability, fitness for a particular purpose, title and non-infringement. Your use of this Site is at your own risk.",
-        "Stockpile merely facilitates the communication and business between the Customer and the Supplier. Any business transaction that shall arise between the Customer and the Supplier, shall remain an agreement between such parties, and shall be subject to such terms and conditions agreed by such parties. Any disputes that take place between the Customer and the Supplier in doing business using Stockpile, including disputes related to business transactions, payment, delivery, returns and/or material defects, shall exclusively remain the disputes of such concerned parties.",
-        "Customers shall at all times provide us with true and accurate information when creating and continuing to use Stockpile. Customers shall act in good faith. Customer shall clearly communicate with the Supplier.",
-        "Suppliers shall at all times provide us with true and accurate information when creating and continuing to use Stockpile. Supplier shall ensure that the Product listings are true and accurate and shall contain product specifications, product description and product data. Supplier shall at all times ensure that it depicts true and accurate information regarding the availability of Products and stock. Suppliers shall act in good faith.",
-        "Your use of the Site shall more fully be governed by Stockpile's Privacy Statement. All identifiers, user activity, commercial information, and content that you submit may be used and shared with authorized third-parties at the sole discretion of Stockpile and CTT.",
-        "By submitting any content to the Site, represents and warrants that you are the sole author and owner of the intellectual property rights thereto, and/or that you have such owner's permission to use the same. All content submitted and/or posted to the Site, shall be deemed to be a perpetual, irrevocable, royalty-free, transferable right and license from you to Stockpile and CTT.",
-        "Customers shall be eligible to review Suppliers, and are encouraged to do so. All reviews submitted on the Site shall only be published upon verification by Stockpile.",
-        "You agree to indemnify and hold Stockpile and CTT (and its officers, directors, agents, subsidiaries, joint ventures, employees and third-party service providers), harmless from all claims, demands, and damages of every kind and nature, known and unknown including legal fees, arising out of a breach of your obligations set forth above, or your violation of any law or the rights of a third party.",
-        "The Site, its software, and trademarks and/or references to Stockpile shall be the Intellectual Property of Stockpile and CTT.",
+        "ApparelDotz grants you permission to view and use this Site for your own personal use, provided that you agree to and accept without modification terms and conditions set forth herein. Your use of this Site constitutes your agreement and acceptance without modification of the terms and conditions set forth herein. You may not copy (except as required for printing quotations and for taking printouts of individual pages where so permitted), distribute, transmit, display, modify, perform, reproduce, publish, license, create derivative works from, transfer or sell any information, material, software, products or services from this Site.",
+        "ApparelDotz and CTT merely operate as service providers by connecting Users using the Site. ApparelDotz and CTT make no representation about the suitability of the Products available on this Site for any purpose. All such Products are provided by Suppliers, without warranty of any kind (express or implied) by ApparelDotz or CTT, including all implied warranties and conditions of merchantability, fitness for a particular purpose, title and non-infringement. Your use of this Site is at your own risk.",
+        "ApparelDotz merely facilitates the communication and business between the Customer and the Supplier. Any business transaction that shall arise between the Customer and the Supplier, shall remain an agreement between such parties, and shall be subject to such terms and conditions agreed by such parties. Any disputes that take place between the Customer and the Supplier in doing business using ApparelDotz, including disputes related to business transactions, payment, delivery, returns and/or material defects, shall exclusively remain the disputes of such concerned parties.",
+        "Customers shall at all times provide us with true and accurate information when creating and continuing to use ApparelDotz. Customers shall act in good faith. Customer shall clearly communicate with the Supplier.",
+        "Suppliers shall at all times provide us with true and accurate information when creating and continuing to use ApparelDotz. Supplier shall ensure that the Product listings are true and accurate and shall contain product specifications, product description and product data. Supplier shall at all times ensure that it depicts true and accurate information regarding the availability of Products and stock. Suppliers shall act in good faith.",
+        "Your use of the Site shall more fully be governed by ApparelDotz''s Privacy Statement. All identifiers, user activity, commercial information, and content that you submit may be used and shared with authorized third-parties at the sole discretion of ApparelDotz and CTT.",
+        "By submitting any content to the Site, represents and warrants that you are the sole author and owner of the intellectual property rights thereto, and/or that you have such owner''s permission to use the same. All content submitted and/or posted to the Site, shall be deemed to be a perpetual, irrevocable, royalty-free, transferable right and license from you to ApparelDotz and CTT.",
+        "Customers shall be eligible to review Suppliers, and are encouraged to do so. All reviews submitted on the Site shall only be published upon verification by ApparelDotz.",
+        "You agree to indemnify and hold ApparelDotz and CTT (and its officers, directors, agents, subsidiaries, joint ventures, employees and third-party service providers), harmless from all claims, demands, and damages of every kind and nature, known and unknown including legal fees, arising out of a breach of your obligations set forth above, or your violation of any law or the rights of a third party.",
+        "The Site, its software, and trademarks and/or references to ApparelDotz shall be the Intellectual Property of ApparelDotz and CTT.",
         "You agree that this Agreement and your use of this Site are governed by the laws of Sri Lanka. You hereby consent to the exclusive jurisdiction of the courts of Sri Lanka in all disputes arising out of, relating to, or concerning this Site and/or this agreement."
       ]
     },
     "howItWorksForBuyers": {
-      "title": "Stockpile works to find you the right product at the right price, quickly and efficiently in 3 simple steps.",
-      "eyebrow": "STOCKPILE FOR BUYERS",
+      "title": "ApparelDotz works to find you the right product at the right price, quickly and efficiently in 3 simple steps.",
+      "eyebrow": "APPARELDOTZ FOR BUYERS",
       "steps": [
         {
           "label": "1. Submit your RFQ",
-          "body": "A single Request For Quotation (RFQ) from you gets sent to every supplier registered in the categories you select. You won't have to worry about missing anyone out."
+          "body": "A single Request For Quotation (RFQ) from you gets sent to every supplier registered in the categories you select. You won''t have to worry about missing anyone out."
         },
         {
           "label": "2. Review your quotes",
@@ -681,8 +681,8 @@
       "registerCta": "Register Now"
     },
     "userGuide": {
-      "title": "Learn How To Use Stockpile",
-      "lede": "Congratulations on selecting Stockpile, the only service which offers a complete solution to discover, quote and receive orders from Architects, Consultants, Contractors and Developers. Use the navigation menu on the left to find the guide",
+      "title": "Learn How To Use ApparelDotz",
+      "lede": "Congratulations on selecting ApparelDotz, the only service which offers a complete solution to discover, quote and receive orders from Architects, Consultants, Contractors and Developers. Use the navigation menu on the left to find the guide",
       "navLabel": "User guide contents",
       "prevTopic": "Prev Topic",
       "nextTopic": "Next Topic",
@@ -693,7 +693,7 @@
           "href": "/user-guide"
         },
         {
-          "title": "Stockpile for Buyers",
+          "title": "ApparelDotz for Buyers",
           "items": [
             {
               "label": "Buyer Registration"
@@ -712,7 +712,7 @@
           ]
         },
         {
-          "title": "Stockpile for Suppliers",
+          "title": "ApparelDotz for Suppliers",
           "href": "/user-guide-supplier-registration",
           "items": [
             {
@@ -745,7 +745,7 @@
     },
     "guideSupplierRegistration": {
       "title": "Supplier Registration",
-      "lede": "Never miss out on any project requirements ever again. When Stockpile receives a requirement, we filter them to match your products, and send the request straight to you so that you don''t have to waste valuable time and resources anymore.",
+      "lede": "Never miss out on any project requirements ever again. When ApparelDotz receives a requirement, we filter them to match your products, and send the request straight to you so that you don''t have to waste valuable time and resources anymore.",
       "sections": [
         {
           "body": "Start by navigating to the Supplier Registration page.",
@@ -775,15 +775,15 @@
         },
         {
           "title": "COMPANY URL",
-          "body": "This is your Stockpile Site Url – This will be the direct link on Stockpile for your company. Use your company name without legal terms like (pvt), Ltd., LLC, etc., replacing spaces with dash (-).",
-          "footer": "In the following example, the link to the seller's profile page will be http://stockpile.lk/bluewire-electrical-systems"
+          "body": "This is your ApparelDotz Site Url – This will be the direct link on ApparelDotz for your company. Use your company name without legal terms like (pvt), Ltd., LLC, etc., replacing spaces with dash (-).",
+          "footer": "In the following example, the link to the seller''s profile page will be http://appareldotz.com/bluewire-electrical-systems"
         },
         {
           "title": "ADDRESS INFORMATION",
-          "body": "Enter your company's operating address details. If you have a secondary operational address, it can be added later through the Supplier Dashboard."
+          "body": "Enter your company''s operating address details. If you have a secondary operational address, it can be added later through the Supplier Dashboard."
         },
         {
-          "body": "Once you have successfully submitted your request, you will receive an email from support@stockpile.lk to Verify Your Account. Completing this step will help us in the first step of verifying your identity. Thereafter, one of our representatives will contact you to gather more information required for the verifciation process."
+          "body": "Once you have successfully submitted your request, you will receive an email from support@appareldotz.com to Verify Your Account. Completing this step will help us in the first step of verifying your identity. Thereafter, one of our representatives will contact you to gather more information required for the verifciation process."
         },
         {
           "title": "SUPPLIER ONBOARDING QUESTIONNAIRE",
@@ -807,17 +807,17 @@
     },
     "guideCustomerCreatingRfqs": {
       "title": "Customer - Creating an RFQ",
-      "lede": "This video shows how the customer can log into Stockpile and create a Request For Quotation (RFQ) so that all the registered suppliers for the required product categories will get the request."
+      "lede": "This video shows how the customer can log into ApparelDotz and create a Request For Quotation (RFQ) so that all the registered suppliers for the required product categories will get the request."
     },
     "guideCustomerViewingQuotations": {
       "title": "Customer - Viewing Quotations",
-      "lede": "This video shows how the customer can log into Stockpile and view quotations that have been received for a Request For Quotation (RFQ) that the customer has created."
+      "lede": "This video shows how the customer can log into ApparelDotz and view quotations that have been received for a Request For Quotation (RFQ) that the customer has created."
     },
     "guideProductCreation": {
       "title": "Product Creation",
       "sections": [
         {
-          "body": "In this video we will demonstrate the method to create a new product on Stockpile. First click on the user icon on the top right, and then click on Supplier Login. Enter your registered email address and password. You will then be redirected to your Supplier Dashboard."
+          "body": "In this video we will demonstrate the method to create a new product on ApparelDotz. First click on the user icon on the top right, and then click on Supplier Login. Enter your registered email address and password. You will then be redirected to your Supplier Dashboard."
         },
         {
           "body": "Click on Products and then click on Add Products.",
@@ -828,11 +828,11 @@
         },
         {
           "title": "ATTRIBUTE SET",
-          "body": "First you will have to select the attribute set most suitable for your product. When some products have specifications that are important to highlight, then we will create an attribute set for those. If you don't find an attribute set made for your product type, then select the General attribute set."
+          "body": "First you will have to select the attribute set most suitable for your product. When some products have specifications that are important to highlight, then we will create an attribute set for those. If you don''t find an attribute set made for your product type, then select the General attribute set."
         },
         {
           "title": "PRODUCT TYPE",
-          "body": "Select the Simple product type and click continue. If you want to learn about creating a configurable product and it's benefits, read our guide on Creating a Configurable Product."
+          "body": "Select the Simple product type and click continue. If you want to learn about creating a configurable product and it''s benefits, read our guide on Creating a Configurable Product."
         },
         {
           "title": "PRODUCT CATEGORY",
@@ -854,7 +854,7 @@
         },
         {
           "title": "PRODUCT SUMMARY:",
-          "body": "This should be a detailed description of the product, it's advantages, applications, etc."
+          "body": "This should be a detailed description of the product, it''s advantages, applications, etc."
         },
         {
           "title": "GENERAL SPECIFICATIONS:",
@@ -885,7 +885,7 @@
           "body": "If you have internal product SKUs we suggest using those with the addition of two letters in front, indicating the name of your company (this will be provided to you). Otherwise, please follow this format for creating a SKU.\n\nAABBCCDDEE",
           "bullets": [
             "[AA-AAA] - 2-3 letters uniquly indicating your company name (This will be provided to you).",
-            "[BB] - Product brand or manufacturer name. If it's generic, use GN",
+            "[BB] - Product brand or manufacturer name. If it''s generic, use GN",
             "[CC] - Type of material (Ex: WP - Wood Polymer, GL - Glass, PL - Plastic, SS - Stainless Steel)",
             "[DD-DDD] - 2 or 3 letters describing the product (Ex: MC - Manhole Cover, FWP for Fluted Wall Panel, etc.)",
             "[EE-EEEEE] - 2 or more letters describing a model number or important specification (such as size). If none of the above applies, then a two digit index of this item (ex: 01, 02)."
@@ -901,7 +901,7 @@
         },
         {
           "title": "STOCK:",
-          "body": "Your actual stock value. If a customer places an order through Stockpile, this value will be deducted by the volume of the order. Therefore availability will be affected by customer orders. It is important that the stock quantity is kept updated, especially if a customer has accepted your quotation and is making arragements to place the order through Stockpile."
+          "body": "Your actual stock value. If a customer places an order through ApparelDotz, this value will be deducted by the volume of the order. Therefore availability will be affected by customer orders. It is important that the stock quantity is kept updated, especially if a customer has accepted your quotation and is making arragements to place the order through ApparelDotz."
         },
         {
           "title": "STOCK AVAILABILITY:",
@@ -910,7 +910,7 @@
         {
           "title": "VISIBILITY:",
           "bullets": [
-            "Not Visible Individually — The product will not appear anywhere on Stockpile",
+            "Not Visible Individually — The product will not appear anywhere on ApparelDotz",
             "Catalog — The product page can be seen individually and on category pages",
             "Search — The product will show in search results",
             "Catalog, Search — The product page can be seen individually, on category pages and search results"
@@ -927,12 +927,12 @@
         },
         {
           "title": "URL KEY:",
-          "body": "This will be the direct link to the item under https://stockpile.lk. It is generally good practice to use the name of the product with hyphen/dash '-' in place of spaces.\n\nConsider the following example",
+          "body": "This will be the direct link to the item under https://appareldotz.com. It is generally good practice to use the name of the product with hyphen/dash ''-'' in place of spaces.\n\nConsider the following example",
           "bullets": [
             "Product Name: Gibraltar Teak Wooden Flooring 24mm",
-            "Supplier Name: Stockpile Supplier",
+            "Supplier Name: ApparelDotz Supplier",
             "URL Key: stockpile-supplier-gibraltar-teak-wooden-flooring-24mm",
-            "Link on Stockpile: https://stockpile.lk/stockpile-supplier-gibraltar-teak-wooden-flooring-24mm.html"
+            "Link on ApparelDotz: https://appareldotz.com/stockpile-supplier-gibraltar-teak-wooden-flooring-24mm.html"
           ]
         },
         {
@@ -957,15 +957,15 @@
         },
         {
           "title": "MANUFACTURER:",
-          "body": "Select the manufacturer of the product. If the manufacturer is not included in the list, please contact support@stockpile.lk and request the name to be added. If you wish to withold the manufacturer you may select Generic"
+          "body": "Select the manufacturer of the product. If the manufacturer is not included in the list, please contact support@appareldotz.com and request the name to be added. If you wish to withold the manufacturer you may select Generic"
         },
         {
           "title": "COLOUR:",
-          "body": "Select the most suitable colour. If the specific colour is not included in the list, please contact support@stockpile.lk and request it to be added."
+          "body": "Select the most suitable colour. If the specific colour is not included in the list, please contact support@appareldotz.com and request it to be added."
         },
         {
           "title": "PRIMARY MATERIAL:",
-          "body": "Select the primary material of the product. If the specific material is not included in the list, please contact support@stockpile.lk and request it to be added."
+          "body": "Select the primary material of the product. If the specific material is not included in the list, please contact support@appareldotz.com and request it to be added."
         },
         {
           "title": "LEAD TIME IN DAYS:",
@@ -977,11 +977,11 @@
         },
         {
           "title": "MIN QTY REQUIRED PER ORDER:",
-          "body": "If you want to accept only bulk orders and have a minimum order quantity (MOQ) enter that number here. You will be able to quote for smaller numbers, but you won't be able to accept orders below this quantity."
+          "body": "If you want to accept only bulk orders and have a minimum order quantity (MOQ) enter that number here. You will be able to quote for smaller numbers, but you won''t be able to accept orders below this quantity."
         },
         {
           "title": "IS FEATURED PRODUCT:",
-          "body": "Select Y if you want this product to be available to be featured by Stockpile. Otherwise select N."
+          "body": "Select Y if you want this product to be available to be featured by ApparelDotz. Otherwise select N."
         },
         {
           "title": "RELATED PRODUCTS:",
@@ -992,7 +992,7 @@
           "body": "An up-sell item is offered to the customer as a pricier or higher-quality alternative to the product the customer is looking at. Select which of your products are higher alternatives to this product. These will show at the bottom of the product page."
         },
         {
-          "body": "Once you have completed the form, click on Save. This will submit the product for approval by Stockpile. You will receive a notification by email once the product has been reviewed and approved."
+          "body": "Once you have completed the form, click on Save. This will submit the product for approval by ApparelDotz. You will receive a notification by email once the product has been reviewed and approved."
         },
         {
           "body": "If you have an almost identical product that you would like to add next, you can click Save & Duplicate. This will submit the first product for approval and fill the form for you to create another product. Carefully review and complete all of the fields before submitting the 2nd product."
@@ -1001,7 +1001,7 @@
     },
     "guideProductSpecifications": {
       "title": "Product Specifications",
-      "lede": "By including the important specifications of your product in the description, your customers will be able to easily find and verify the suitability of the product for their project. Therefore, Stockpile requires the following specifications to be included in your product listings.",
+      "lede": "By including the important specifications of your product in the description, your customers will be able to easily find and verify the suitability of the product for their project. Therefore, ApparelDotz requires the following specifications to be included in your product listings.",
       "tocTitle": "Table of Content",
       "attributeHeader": "Attribute",
       "inputTypeHeader": "Input Type",
@@ -1027,7 +1027,7 @@
             },
             {
               "term": "A24",
-              "body": "Abrasive material with a grit of 24, meaning there are 24 grains per inch of the grinding wheel's surface."
+              "body": "Abrasive material with a grit of 24, meaning there are 24 grains per inch of the grinding wheel''s surface."
             },
             {
               "term": "PBF",
@@ -1053,7 +1053,7 @@
           "definitions": [
             {
               "term": "Drywall Screws",
-              "body": "Drywall screws are self-tapping, so you don't need to pre-drill holes. They have a sharp point that helps them to penetrate wood and metal easily. They have coarse threads that provide a good grip on the material. They are available in a variety of lengths and sizes, including short screws for light applications and long screws for heavy-duty applications. And they are relatively inexpensive."
+              "body": "Drywall screws are self-tapping, so you don''t need to pre-drill holes. They have a sharp point that helps them to penetrate wood and metal easily. They have coarse threads that provide a good grip on the material. They are available in a variety of lengths and sizes, including short screws for light applications and long screws for heavy-duty applications. And they are relatively inexpensive."
             }
           ]
         },
@@ -1075,20 +1075,20 @@
     "careers": {
       "title": "Join Our Growing Team",
       "lede": "DO YOU HAVE WHAT IT TAKES?",
-      "body": "Construction Trade Technologies (Pvt) Ltd. is a revolutionary start-up with the intent of modernizing the material procurement practices for the construction sector. We are looking for eligible candidates who have hands-on experience in the Sri Lankan construction industry.\n\nCheck out our vacancies and apply directly by clicking on the link below",
+      "body": "ApparelDotz is a revolutionary start-up with the intent of modernizing the material procurement practices for the apparel sector. We are looking for eligible candidates who have hands-on experience in the Sri Lankan apparel industry.\n\nCheck out our vacancies and apply directly by clicking on the link below",
       "link": {
-        "label": "Click to see Careers At Stockpile",
-        "href": "https://odoo.stockpile.lk/jobs"
+        "label": "Click to see Careers At ApparelDotz",
+        "href": "https://odoo.appareldotz.com/jobs"
       },
       "outro": "Join our team and be part of the revolution!"
     },
     "returnPolicy": {
       "title": "Return Policy",
-      "lede": "When an order is placed on Stockpile, it is fulfilled separately by the registered suppliers of the products in the order. Each supplier maintains their own return policy, which you can view by navigating to the supplier''s profile and scrolling to the Policies section.",
+      "lede": "When an order is placed on ApparelDotz, it is fulfilled separately by the registered suppliers of the products in the order. Each supplier maintains their own return policy, which you can view by navigating to the supplier''s profile and scrolling to the Policies section.",
       "sections": [
         {
           "title": "Eligibility",
-          "body": "Returns are subject to the individual supplier's policy. Generally, the following conditions apply:",
+          "body": "Returns are subject to the individual supplier''s policy. Generally, the following conditions apply:",
           "bullets": [
             "Items must be returned in their original, unused condition and original packaging.",
             "Return requests must be raised within the timeframe specified by the supplier.",
@@ -1102,7 +1102,7 @@
         },
         {
           "title": "Refunds",
-          "body": "If a return is approved by the supplier and payment was made online through Stockpile, the refund will be processed within 2 business days of the supplier confirming the return. Refunds will be credited to the original payment method.\n\nStockpile does not process refunds for orders paid directly to suppliers outside of the platform."
+          "body": "If a return is approved by the supplier and payment was made online through ApparelDotz, the refund will be processed within 2 business days of the supplier confirming the return. Refunds will be credited to the original payment method.\n\nApparelDotz does not process refunds for orders paid directly to suppliers outside of the platform."
         },
         {
           "title": "Damaged or Incorrect Goods",
@@ -1110,7 +1110,7 @@
         },
         {
           "title": "Disputes",
-          "body": "If a return or refund dispute cannot be resolved directly with the supplier, contact Stockpile support at support@stockpile.lk and we will assist in facilitating a resolution."
+          "body": "If a return or refund dispute cannot be resolved directly with the supplier, contact ApparelDotz support at support@appareldotz.com and we will assist in facilitating a resolution."
         }
       ],
       "footer": "To view a supplier''s return policy, visit the list of suppliers and click on the relevant supplier, then on Policies.",
@@ -1121,7 +1121,7 @@
     },
     "dataDeletion": {
       "title": "Data Deletion Instructions",
-      "body": "Users who wish to have their data deleted from our website can email us at support@stockpile.lk"
+      "body": "Users who wish to have their data deleted from our website can email us at support@appareldotz.com"
     },
     "privacyPolicy": {
       "title": "Privacy and Cookie Policy",
@@ -1154,7 +1154,7 @@
         },
         {
           "title": "How we use cookies",
-          "body": "A cookie is a small file which asks permission to be placed on your computer's hard drive. Once you agree, the file is added and the cookie helps analyse web traffic or lets you know when you visit a particular site. Cookies allow web applications to respond to you as an individual. The web application can tailor its operations to your needs, likes and dislikes by gathering and remembering information about your preferences.\n\nWe use traffic log cookies to identify which pages are being used. This helps us analyse data about web page traffic and improve our website in order to tailor it to customer needs. We only use this information for statistical analysis purposes and then the data is removed from the system.\n\nOverall, cookies help us provide you with a better website, by enabling us to monitor which pages you find useful and which you do not. A cookie in no way gives us access to your computer or any information about you, other than the data you choose to share with us. You can choose to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser setting to decline cookies if you prefer. This may prevent you from taking full advantage of the website."
+          "body": "A cookie is a small file which asks permission to be placed on your computer''s hard drive. Once you agree, the file is added and the cookie helps analyse web traffic or lets you know when you visit a particular site. Cookies allow web applications to respond to you as an individual. The web application can tailor its operations to your needs, likes and dislikes by gathering and remembering information about your preferences.\n\nWe use traffic log cookies to identify which pages are being used. This helps us analyse data about web page traffic and improve our website in order to tailor it to customer needs. We only use this information for statistical analysis purposes and then the data is removed from the system.\n\nOverall, cookies help us provide you with a better website, by enabling us to monitor which pages you find useful and which you do not. A cookie in no way gives us access to your computer or any information about you, other than the data you choose to share with us. You can choose to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser setting to decline cookies if you prefer. This may prevent you from taking full advantage of the website."
         },
         {
           "title": "Links to other websites",
@@ -1243,17 +1243,17 @@
     },
     "newestProducts": {
       "title": "Newest Products",
-      "lede": "See the latest products added by our suppliers on Stockpile."
+      "lede": "See the latest products added by our suppliers on ApparelDotz."
     },
     "help": {
       "title": "User Guide & Help",
-      "lede": "Everything you need to get the most out of Stockpile.lk. If you cannot find an answer here, contact us and we will help you personally.",
+      "lede": "Everything you need to get the most out of ApparelDotz.com. If you cannot find an answer here, contact us and we will help you personally.",
       "groups": [
         {
           "title": "Searching the catalogue",
           "items": [
             "Use the search box in the header to look for products, categories or suppliers by name, material or SKU.",
-            "Browse by department from the \"Shop By Department\" menu, or start from the home page \"Most Searched Products\" tiles.",
+            "Browse by department from the \"Supplier list\" menu, or start from the home page \"Most Searched Products\" tiles.",
             "Use the filters on the products page to narrow by category, supplier, price and stock availability."
           ]
         },
@@ -1284,15 +1284,15 @@
         {
           "title": "Still stuck?",
           "items": [
-            "Email us at info@stockpile.lk or call 0114-222-555 (Monday–Saturday 9am–5pm).",
-            "For quotations about your projects, email rfq@stockpile.lk directly with your item list or BOQ."
+            "Email us at info@appareldotz.com or call 0114-222-555 (Monday–Saturday 9am–5pm).",
+            "For quotations about your projects, email rfq@appareldotz.com directly with your item list or BOQ."
           ]
         }
       ]
     },
     "sitemap": {
       "title": "Sitemap",
-      "lede": "Every public page on Stockpile.lk, in one place.",
+      "lede": "Every public page on ApparelDotz.com, in one place.",
       "mainTitle": "Main",
       "shopTitle": "Shop",
       "companyTitle": "Company",
@@ -1474,8 +1474,8 @@
       "cityRequired": "Enter the city or town.",
       "districtRequired": "Select a district.",
       "membersLegend": "Team members",
-      "membersHint": "Optional. Invite colleagues who already have a Stockpile account; they are confirmed once they accept.",
-      "memberEmailLabel": "Colleague's email",
+      "membersHint": "Optional. Invite colleagues who already have a ApparelDotz account; they are confirmed once they accept.",
+      "memberEmailLabel": "Colleague''s email",
       "memberRoleLabel": "Role",
       "role": {
         "buyer": "Buyer",
@@ -1564,12 +1564,36 @@
     "adminModulesBody": "Each module opens only with its matching permission. Modules without a built surface are marked planned — no invented tooling.",
     "adminModulePlanned": "Planned",
     "adminModules": {
-      "security": { "title": "Security & audit", "body": "Security events, audit log and account lockout release.", "permissions": "audit.read · security.read · admin.users.unlock" },
-      "suppliers": { "title": "Supplier verification", "body": "Verification queue and internal supplier records.", "permissions": "supplier.verify · supplier.read.internal" },
-      "catalogue": { "title": "Catalogue moderation", "body": "Approve, reject or unpublish any product.", "permissions": "product.moderate" },
-      "rfqOps": { "title": "RFQ operations", "body": "Read any RFQ, run matching and moderate matches.", "permissions": "rfq.read.any · rfq.match · rfq.match.moderate" },
-      "billing": { "title": "Subscription billing", "body": "Bill, invoice and adjust subscriptions.", "permissions": "subscription.bill" },
-      "content": { "title": "Content & reviews", "body": "Publish and moderate editorial content and reviews.", "permissions": "content.publish · content.moderate · review.moderate" }
+      "security": {
+        "title": "Security & audit",
+        "body": "Security events, audit log and account lockout release.",
+        "permissions": "audit.read · security.read · user release"
+      },
+      "suppliers": {
+        "title": "Supplier verification",
+        "body": "Verification queue and internal supplier records.",
+        "permissions": "supplier.verify · supplier.read.internal"
+      },
+      "catalogue": {
+        "title": "Catalogue moderation",
+        "body": "Approve, reject or unpublish any product.",
+        "permissions": "product.moderate"
+      },
+      "rfqOps": {
+        "title": "RFQ operations",
+        "body": "Read any RFQ, run matching and moderate matches.",
+        "permissions": "rfq.read.any · rfq.match · rfq.match.moderate"
+      },
+      "billing": {
+        "title": "Subscription billing",
+        "body": "Bill, invoice and adjust subscriptions.",
+        "permissions": "subscription.bill"
+      },
+      "content": {
+        "title": "Content & reviews",
+        "body": "Publish and moderate editorial content and reviews.",
+        "permissions": "content.publish · content.moderate · review.moderate"
+      }
     },
     "securityTitle": "Security",
     "changePasswordTitle": "Change password",
@@ -1684,7 +1708,7 @@
   "catalogue": {
     "listing": {
       "title": "Products",
-      "lede": "The construction catalogue — every product Stockpile.lk suppliers list, browsable by category and searchable by name, supplier or SKU.",
+      "lede": "The construction catalogue — every product ApparelDotz.com suppliers list, browsable by category and searchable by name, supplier or SKU.",
       "emptyTitle": "No products match these filters",
       "emptyBody": "Clear the filters or search with different terms to see products.",
       "clearFilters": "Clear filters",
@@ -1735,11 +1759,11 @@
     },
     "supplier": {
       "title": "Suppliers",
-      "lede": "The companies that sell on Stockpile.lk.",
+      "lede": "The companies that sell apparel materials and services on ApparelDotz.com.",
       "count": "{count, plural, one {# supplier} other {# suppliers}}",
       "verified": "Verified",
       "unverified": "Not yet verified",
-      "products": "{count, plural, one {# product} other {# products}}",
+      "products": "{count, plural, one {# product or service} other {# products or services}}",
       "specialties": "Specialties",
       "featured": "Featured products",
       "contact": "Contact",
@@ -1754,7 +1778,9 @@
       "memberSince": "Member since {date}",
       "verifiedAt": "Verified {date}",
       "viewSupplier": "View supplier",
-      "allProducts": "View all products"
+      "allProducts": "View all products",
+      "specification": "Product or service specification",
+      "priceUpdate": "Price update available"
     },
     "search": {
       "prompt": "Search the catalogue",
@@ -1802,7 +1828,7 @@
     "notBuyerCta": "Create a buyer account",
     "titleLabel": "Request title",
     "companyLegend": "Your company",
-    "companyHint": "First time here? Tell us who you are buying for — this request creates your buyer account's company.",
+    "companyHint": "First time here? Tell us who you are buying for — this request creates your buyer account''s company.",
     "deliveryLocationLabel": "Delivery location",
     "specialInstructionsLabel": "Special instructions",
     "specificationLabel": "Specification",
@@ -1843,7 +1869,7 @@
   "errors": {
     "unexpected": "We could not complete this. Quote reference {reference} when you contact support.",
     "unexpectedNoReference": "We could not complete this action just now. Try again in a moment — if it keeps happening, note the time and let us know.",
-    "network": "We could not reach Stockpile.lk. Check your connection and try again.",
+    "network": "We could not reach ApparelDotz.com. Check your connection and try again.",
     "timeout": "The request took too long. Try again — the action may still be running.",
     "validation": "Check the highlighted fields and try again.",
     "INVALID_CREDENTIALS": "That email and password combination is not correct. Check them and try again.",

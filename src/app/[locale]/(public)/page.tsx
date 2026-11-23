@@ -10,30 +10,29 @@ import {
 } from "@/lib/api/catalogue-server";
 import { getArticles } from "@/lib/api/content-server";
 import { sortDepartments } from "@/lib/navigation/navigation";
-import { LedgerCover, type FolioStats } from "@/components/home/ledger-cover";
+import { HomeHero, type HeroStats } from "@/components/home/home-hero";
 import { MaterialsListBuilder, type BuilderOption } from "@/components/home/materials-list-builder";
 import {
-  ClosingEntry,
-  DepartmentIndex,
-  FieldNotes,
-  LedgerSectionHead,
-  ProductRegister,
-  SupplierDesk,
-  WorkflowStates,
-} from "@/components/home/ledger-sections";
+  ArticlesSection,
+  ClosingCta,
+  DepartmentGrid,
+  NewestProducts,
+  SupplierSection,
+  Workflow,
+} from "@/components/home/home-sections";
 import { HomeFaq } from "@/components/home/home-faq";
 import { HomeGsap } from "@/components/home/home-gsap";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Material Ledger home — the opened order book.
+ * Modern Construction Procurement home.
  *
- * Cover (folio + live sheet) → the visitor's own materials list → numbered
- * materials index → current register → document-state workflow with a
- * labelled example returns sheet → supplier desk → field-notes annex → FAQ →
- * open closing entry. All counts, entries and suppliers are live catalogue
- * reads; the only figures that are not live are inside the stamped EXAMPLE
- * returns sheet. No invented metrics or testimonials.
+ * Hero (search + live newest materials) → materials list builder →
+ * departments → newest products → workflow with a labelled example
+ * comparison → suppliers → articles → FAQ → closing CTA. All counts,
+ * entries and suppliers are live catalogue reads; the only figures that
+ * are not live are inside the labelled EXAMPLE comparison. No invented
+ * metrics or testimonials.
  */
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -54,7 +53,7 @@ async function safeRead<T>(read: () => Promise<T>): Promise<T | null> {
   }
 }
 
-function LedgerSkeleton() {
+function SectionSkeleton() {
   return (
     <div className="shell-public py-10" aria-hidden="true">
       <Skeleton className="h-6 w-56" />
@@ -71,7 +70,7 @@ async function CoverSection({ locale }: { locale: string }) {
   const data = await safeRead(() =>
     Promise.all([getCatalogueSummary(), getCategoryTree(), getProductListing({ sort: "newest", page: 1, pageSize: 6 })]),
   );
-  let stats: FolioStats | null = null;
+  let stats: HeroStats | null = null;
   let sheetItems: Awaited<ReturnType<typeof getProductListing>>["items"] = [];
   if (data) {
     const [summary, tree, listing] = data;
@@ -83,7 +82,7 @@ async function CoverSection({ locale }: { locale: string }) {
     };
     sheetItems = listing.items;
   }
-  return <LedgerCover locale={locale} stats={stats} sheetItems={sheetItems} />;
+  return <HomeHero locale={locale} stats={stats} items={sheetItems} />;
 }
 
 async function BuilderSection() {
@@ -101,26 +100,26 @@ async function BuilderSection() {
 async function IndexSection({ locale }: { locale: string }) {
   const tree = await safeRead(() => getCategoryTree());
   if (!tree) return null;
-  const departments = sortDepartments(tree).slice(0, 12);
-  return <DepartmentIndex locale={locale} departments={departments} />;
+  const departments = sortDepartments(tree);
+  return <DepartmentGrid locale={locale} departments={departments} />;
 }
 
 async function RegisterSection({ locale }: { locale: string }) {
   const listing = await safeRead(() => getProductListing({ sort: "newest", page: 1, pageSize: 10 }));
   if (!listing || listing.items.length === 0) return null;
-  return <ProductRegister locale={locale} items={listing.items} />;
+  return <NewestProducts locale={locale} items={listing.items} />;
 }
 
 async function SupplierDeskSection({ locale }: { locale: string }) {
   const directory = await safeRead(() => getSupplierDirectory());
   if (!directory || directory.items.length === 0) return null;
-  return <SupplierDesk locale={locale} suppliers={directory.items.slice(0, 6)} />;
+  return <SupplierSection locale={locale} suppliers={directory.items.slice(0, 6)} />;
 }
 
 async function AnnexSection({ locale }: { locale: string }) {
   const page = await safeRead(() => getArticles({ page: 1, pageSize: 5, locale }));
   if (!page || page.items.length === 0) return null;
-  return <FieldNotes locale={locale} articles={page.items} />;
+  return <ArticlesSection locale={locale} articles={page.items} />;
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -153,31 +152,30 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <HomeGsap />
 
-      <Suspense fallback={<LedgerSkeleton />}>
+      <Suspense fallback={<SectionSkeleton />}>
         <CoverSection locale={locale} />
       </Suspense>
 
       <section className="shell-public py-10 sm:py-12">
-        <Suspense fallback={<LedgerSkeleton />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <BuilderSection />
         </Suspense>
       </section>
 
       <section className="shell-public py-10 sm:py-12">
-        <Suspense fallback={<LedgerSkeleton />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <IndexSection locale={locale} />
         </Suspense>
       </section>
 
       <section className="shell-public py-10 sm:py-12">
-        <Suspense fallback={<LedgerSkeleton />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <RegisterSection locale={locale} />
         </Suspense>
       </section>
 
       <section className="shell-public py-10 sm:py-12">
-        <LedgerSectionHead folio={t("workflow.folio")} title={t("workflow.title")} lede={t("workflow.lede")} />
-        <WorkflowStates
+        <Workflow
           locale={locale}
           steps={steps}
           example={{
@@ -194,13 +192,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="shell-public py-10 sm:py-12">
-        <Suspense fallback={<LedgerSkeleton />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <SupplierDeskSection locale={locale} />
         </Suspense>
       </section>
 
       <section className="shell-public py-10 sm:py-12">
-        <Suspense fallback={<LedgerSkeleton />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <AnnexSection locale={locale} />
         </Suspense>
       </section>
@@ -208,7 +206,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeFaq title={t("faq.title")} items={faqItems} helpLabel={t("faq.helpLabel")} />
 
       <section className="shell-public pb-14">
-        <ClosingEntry locale={locale} />
+        <ClosingCta locale={locale} />
       </section>
     </>
   );
