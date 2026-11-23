@@ -47,6 +47,22 @@ export function categoryHref(slug: string): string {
 /** Optional row icons for the vertical menu (apparel art may be absent). */
 export const DEPARTMENT_ICONS: Record<string, string> = {};
 
+/** Full-bleed mosaic photography for home department tiles (≥ photo scale). */
+export const DEPARTMENT_PHOTOS: Record<string, string> = {
+  "building-materials": "/home/departments/building-materials.jpg",
+  bathrooms: "/home/departments/bathrooms.jpg",
+  "door-windows": "/home/departments/door-windows.jpg",
+  electrical: "/home/departments/electrical.jpg",
+  flooring: "/home/departments/flooring.jpg",
+  hardware: "/home/departments/hardware.jpg",
+  plumbing: "/home/departments/plumbing.jpg",
+  "roofing-ceiling": "/home/departments/roofing-ceiling.jpg",
+  "tools-equipment": "/home/departments/tools-equipment.jpg",
+  "landscape-external-works": "/home/departments/landscape-external-works.jpg",
+  services: "/home/departments/services.jpg",
+  training: "/home/departments/training.jpg",
+};
+
 export interface NavLink {
   /** next-intl message key under the `nav` namespace. */
   labelKey: string;

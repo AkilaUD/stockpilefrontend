@@ -172,6 +172,14 @@
       "proofLine": "Free for buyers · Apparel materials and services · Order when a quote fits",
       "flowLabel": "World 1st Apparel supplier Base"
     },
+    "ribbon": {
+      "title": "How it works",
+      "steps": {
+        "0": { "label": "List", "title": "Build your materials list" },
+        "1": { "label": "RFQ", "title": "Send one request" },
+        "2": { "label": "Order", "title": "Compare and buy" }
+      }
+    },
     "departments": {
       "title": "Shop by Materials or services",
       "lede": "Browse fabric, trims, packing, machines, services and open capacities — filters on every box.",
@@ -279,7 +287,7 @@
         {
           "label": "Quotes",
           "title": "Collect replies",
-          "body": "Suppliers respond in your workspace with prices and lead times."
+          "body": "Prices and lead times in your workspace."
         },
         {
           "label": "Compare",
@@ -289,7 +297,7 @@
         {
           "label": "Order",
           "title": "Confirm the buy",
-          "body": "Accepted quotes become orders you and the supplier can track."
+          "body": "Accepted quotes become trackable orders."
         }
       ],
       "states": [

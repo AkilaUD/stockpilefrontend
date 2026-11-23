@@ -57,7 +57,8 @@ Lucide React, consistent stroke/size. Icon-only controls need accessible names.
 
 ## Homepage rules
 
-- Search is usable immediately, including on small screens; primary CTA starts the materials list / RFQ flow.
+- Full-bleed photographic hero with a localized scrim (left/bottom), not a full-frame dark wash. Search usable immediately; primary CTA starts the materials list / RFQ flow.
+- Visual-first rhythm: procurement ribbon → department photo mosaic → materials list → newest products → workflow scroll peak (labelled EXAMPLE comparison) → suppliers → FAQ → CTA.
 - Counts come only from `GET /api/v1/catalog/summary`. Stock is a state, never a quantity. POR lines never enter a subtotal.
 - Imagery must be real product/project assets tied to real entries — never fake suppliers, projects or prices.
 

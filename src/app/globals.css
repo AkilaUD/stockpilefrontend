@@ -115,10 +115,18 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Sticky masthead must never cover anchored headings.
+     Public header ≈ utility + masthead + hub (~150–166px on md+). */
+  [id] {
+    scroll-margin-top: 11rem;
   }
 
   /* Sticky masthead must never cover anchored headings. */
@@ -604,17 +612,6 @@
 
   .hero-enter-3 {
     animation-delay: 220ms;
-  }
-
-  /* Material Ledger — the live sheet's active entry. A signal wash plus a
-     hard left rule; cycled by GSAP on the homepage, resting state is plain. */
-  [data-sheet-row] {
-    transition: background-color var(--dur-base) var(--motion-ease-standard);
-  }
-
-  [data-sheet-row].ledger-active {
-    background-color: color-mix(in srgb, var(--brand-primary) 16%, transparent);
-    box-shadow: inset 3px 0 0 var(--brand-primary);
   }
 
   @keyframes hero-rise {

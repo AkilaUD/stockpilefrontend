@@ -9,9 +9,8 @@ import { materialsListStore } from "@/lib/procurement/materials-list";
 import { cx } from "@/lib/cx";
 
 /**
- * The one action that turns a catalogue entry into a materials-list line.
- * Shared by the cover sheet and the current register so "add" means the same
- * thing everywhere on the page.
+ * Turns a catalogue product into a materials-list line.
+ * Tap feedback via CSS transform (layout-safe, no Motion runtime).
  */
 export function AddToListButton({ product, compact = false }: { product: ProductListItem; compact?: boolean }) {
   const t = useTranslations("home.ledger");
@@ -44,8 +43,9 @@ export function AddToListButton({ product, compact = false }: { product: Product
       aria-label={t("addNamed", { name: product.name })}
       className={cx(
         "inline-flex items-center gap-1.5 rounded-md bg-brand-primary px-2.5 py-1.5 shadow-elev-sm",
-        "type-meta font-semibold text-ink-on-signal transition hover:brightness-95",
+        "type-meta font-semibold text-ink-on-signal transition hover:brightness-95 active:scale-95",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        "motion-reduce:active:scale-100",
         compact && "px-2 py-1",
       )}
     >
