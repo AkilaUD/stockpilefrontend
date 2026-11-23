@@ -175,9 +175,18 @@
     "ribbon": {
       "title": "How it works",
       "steps": {
-        "0": { "label": "List", "title": "Build your materials list" },
-        "1": { "label": "RFQ", "title": "Send one request" },
-        "2": { "label": "Order", "title": "Compare and buy" }
+        "0": {
+          "label": "List",
+          "title": "Build your materials list"
+        },
+        "1": {
+          "label": "RFQ",
+          "title": "Send one request"
+        },
+        "2": {
+          "label": "Order",
+          "title": "Compare and buy"
+        }
       }
     },
     "departments": {
@@ -190,7 +199,7 @@
     "benefits": {
       "title": "Why buyers build their list on ApparelDotz",
       "lede": "The phone-around is replaced by one desk: one request out, competing quotes back, a clear comparison, and an order when you are ready.",
-      "imageAlt": "Contractor reviewing quotations on site",
+      "imageAlt": "Buyer reviewing apparel quotations at a desk",
       "cta": "Start your RFQ",
       "items": [
         {
@@ -224,7 +233,7 @@
     "supplierValue": {
       "title": "Buyers are already building lists. Quote the ones that match you.",
       "lede": "Register, publish your products or services, and receive requests matched to what you offer.",
-      "imageAlt": "Supplier loading steel sections for delivery",
+      "imageAlt": "Apparel materials packed for dispatch",
       "cta": "Register as a supplier",
       "pricingCta": "See supplier plans",
       "items": [
@@ -520,7 +529,7 @@
       "features": [
         {
           "title": "Choose your audience",
-          "body": "Protect your prices. Select whom can see your products and prices. Contractors, Architects, Consultants, or everyone."
+          "body": "Protect your prices. Select whom can see your products and prices. buyers, brands, or everyone."
         },
         {
           "title": "No Transaction Fees.",
@@ -532,7 +541,7 @@
         },
         {
           "title": "Promote Your Products",
-          "body": "Launching a new product? Promote it through our weekly newsletter and reach Architects, Consultants and Contractors directly. Feature it on our front page for better exposure."
+          "body": "Launching a new product? Promote it through our weekly newsletter and reach apparel buyers and brands directly. Feature it on our front page for better exposure."
         },
         {
           "title": "Advertise (coming soon)",
@@ -690,7 +699,7 @@
     },
     "userGuide": {
       "title": "Learn How To Use ApparelDotz",
-      "lede": "Congratulations on selecting ApparelDotz, the only service which offers a complete solution to discover, quote and receive orders from Architects, Consultants, Contractors and Developers. Use the navigation menu on the left to find the guide",
+      "lede": "Congratulations on selecting ApparelDotz, the only service which offers a complete solution to discover, quote and receive orders from apparel buyers, brands and manufacturers. Use the navigation menu on the left to find the guide",
       "navLabel": "User guide contents",
       "prevTopic": "Prev Topic",
       "nextTopic": "Next Topic",
@@ -844,14 +853,14 @@
         },
         {
           "title": "PRODUCT CATEGORY",
-          "body": "Select the Product Category that most closely matches your product. For example if you want to upload a product that matches Wooden Flooring, then under Building Materials you can select Timber. Do not select the parent category which is Building Materials, your product will automatically be show in the selected category and all parent categories. You can also see that under Flooring, there is a sub-category called Wooden which can be selected. This will list your product under Timber Building Products, and Wooden Flooring.",
+          "body": "Select the Product Category that most closely matches your product. For example if you want to upload a product that matches Cotton Jersey, then under Fabric you can select Timber. Do not select the parent category which is Fabric, your product will automatically be show in the selected category and all parent categories. You can also see that under Flooring, there is a sub-category called Wooden which can be selected. This will list your product under Knits Building Products, and Cotton Jersey.",
           "footer": "You can use the search bar to try and find a suitable category."
         },
         {
           "title": "PRODUCT NAME",
           "body": "Next enter your Product Name. Please use the following convention for naming your products\n\n[brand] + [model/product type] + [key attributes]\n\nExample:",
           "bullets": [
-            "Gibraltar Teak Wooden Flooring 24mm",
+            "Cotton Jersey 180 GSM",
             "Stanley Philips Screwdriver 6.5Mmx200Mm",
             "Grundfos Self Priming Jet Pump JP3-42-PTV (Flow 57 LPM)"
           ]
@@ -895,7 +904,7 @@
             "[AA-AAA] - 2-3 letters uniquly indicating your company name (This will be provided to you).",
             "[BB] - Product brand or manufacturer name. If it''s generic, use GN",
             "[CC] - Type of material (Ex: WP - Wood Polymer, GL - Glass, PL - Plastic, SS - Stainless Steel)",
-            "[DD-DDD] - 2 or 3 letters describing the product (Ex: MC - Manhole Cover, FWP for Fluted Wall Panel, etc.)",
+            "[DD-DDD] - 2 or 3 letters describing the product (Ex: CJ - Cotton Jersey, ZPR for Zipper, etc.)",
             "[EE-EEEEE] - 2 or more letters describing a model number or important specification (such as size). If none of the above applies, then a two digit index of this item (ex: 01, 02)."
           ]
         },
@@ -937,10 +946,10 @@
           "title": "URL KEY:",
           "body": "This will be the direct link to the item under https://appareldotz.com. It is generally good practice to use the name of the product with hyphen/dash ''-'' in place of spaces.\n\nConsider the following example",
           "bullets": [
-            "Product Name: Gibraltar Teak Wooden Flooring 24mm",
+            "Product Name: Cotton Jersey 180 GSM",
             "Supplier Name: ApparelDotz Supplier",
-            "URL Key: stockpile-supplier-gibraltar-teak-wooden-flooring-24mm",
-            "Link on ApparelDotz: https://appareldotz.com/stockpile-supplier-gibraltar-teak-wooden-flooring-24mm.html"
+            "URL Key: lanka-fabric-mills-cotton-jersey-180gsm",
+            "Link on ApparelDotz: https://appareldotz.com/lanka-fabric-mills-cotton-jersey-180gsm.html"
           ]
         },
         {
@@ -1070,7 +1079,7 @@
           "definitions": [
             {
               "term": "Tarpaulin",
-              "body": "Polypropylene (PP), Polyethylene (PE), and polythene are all types of thermoplastic polymers that are made from petroleum. They are all widely used in a variety of applications, including construction, packaging, and consumer goods.\n\nTarpaulin is typically made with Polyethylene (PE) because it needs to be strong, durable, and waterproof. Polyethylene (PE) is also resistant to UV degradation, which is important for a tarp that will be exposed to sunlight."
+              "body": "Polypropylene (PP), Polyethylene (PE), and polythene are all types of thermoplastic polymers that are made from petroleum. They are all widely used in a variety of applications, including packaging and apparel accessories.\n\nTarpaulin is typically made with Polyethylene (PE) because it needs to be strong, durable, and waterproof. Polyethylene (PE) is also resistant to UV degradation, which is important for a tarp that will be exposed to sunlight."
             }
           ]
         }
@@ -1101,7 +1110,7 @@
             "Items must be returned in their original, unused condition and original packaging.",
             "Return requests must be raised within the timeframe specified by the supplier.",
             "Bulk or custom orders (including cut-to-size, mixed, or specially sourced materials) may not be eligible for return — confirm with the supplier before ordering.",
-            "Perishable or hygroscopic materials (such as cement, lime, and similar products) are typically non-returnable once delivered, due to the risk of quality degradation."
+            "Perishable or hygroscopic materials (such as cut fabric panels, printed labels, and similar made-to-order items) are typically non-returnable once delivered, due to the risk of quality degradation."
           ]
         },
         {
@@ -1716,7 +1725,7 @@
   "catalogue": {
     "listing": {
       "title": "Products",
-      "lede": "The construction catalogue — every product ApparelDotz.com suppliers list, browsable by category and searchable by name, supplier or SKU.",
+      "lede": "The apparel catalogue — every product and service ApparelDotz.com suppliers list, browsable by category and searchable by name, supplier or SKU.",
       "emptyTitle": "No products match these filters",
       "emptyBody": "Clear the filters or search with different terms to see products.",
       "clearFilters": "Clear filters",

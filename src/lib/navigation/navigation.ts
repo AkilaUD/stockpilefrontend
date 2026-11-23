@@ -49,18 +49,14 @@ export const DEPARTMENT_ICONS: Record<string, string> = {};
 
 /** Full-bleed mosaic photography for home department tiles (≥ photo scale). */
 export const DEPARTMENT_PHOTOS: Record<string, string> = {
-  "building-materials": "/home/departments/building-materials.jpg",
-  bathrooms: "/home/departments/bathrooms.jpg",
-  "door-windows": "/home/departments/door-windows.jpg",
-  electrical: "/home/departments/electrical.jpg",
-  flooring: "/home/departments/flooring.jpg",
-  hardware: "/home/departments/hardware.jpg",
-  plumbing: "/home/departments/plumbing.jpg",
-  "roofing-ceiling": "/home/departments/roofing-ceiling.jpg",
-  "tools-equipment": "/home/departments/tools-equipment.jpg",
-  "landscape-external-works": "/home/departments/landscape-external-works.jpg",
+  fabric: "/home/departments/fabric.jpg",
+  trims: "/home/departments/trims.jpg",
+  packing: "/home/departments/packing.jpg",
+  machines: "/home/departments/machines.jpg",
   services: "/home/departments/services.jpg",
-  training: "/home/departments/training.jpg",
+  "thread-shop": "/home/departments/thread-shop.jpg",
+  "factory-for-sale": "/home/departments/factory-for-sale.jpg",
+  "back-offices-in-sl": "/home/departments/back-offices-in-sl.jpg",
 };
 
 export interface NavLink {

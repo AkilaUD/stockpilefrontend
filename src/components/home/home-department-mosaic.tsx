@@ -1,15 +1,14 @@
 import Image from "next/image";
 import {
-  BrickWall,
-  Cable,
-  DoorOpen,
-  Droplets,
-  GraduationCap,
-  Hammer,
-  HardHat,
-  Layers,
-  ShowerHead,
-  Trees,
+  Building2,
+  Calculator,
+  Factory,
+  Package,
+  Ruler,
+  Scissors,
+  Shirt,
+  Sparkles,
+  Spool,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -21,18 +20,19 @@ import { SectionHeader } from "@/components/ui/page-header";
 
 /** Lucide fallback when a department has no mosaic photo yet. */
 const DEPARTMENT_LUCIDE: Record<string, LucideIcon> = {
-  "building-materials": BrickWall,
-  bathrooms: ShowerHead,
-  "door-windows": DoorOpen,
-  electrical: Cable,
-  flooring: Layers,
-  hardware: Wrench,
-  plumbing: Droplets,
-  "roofing-ceiling": HardHat,
-  "tools-equipment": Hammer,
-  "landscape-external-works": Trees,
-  services: HardHat,
-  training: GraduationCap,
+  fabric: Shirt,
+  trims: Sparkles,
+  packing: Package,
+  machines: Wrench,
+  constructions: Ruler,
+  "w-offs": Scissors,
+  services: Shirt,
+  "non-production-items": Package,
+  "back-offices-in-sl": Building2,
+  "factory-for-sale": Factory,
+  "thread-shop": Spool,
+  "erp-support": Calculator,
+  "finance-and-taxation": Calculator,
 };
 
 /**
