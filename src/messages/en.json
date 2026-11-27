@@ -1349,6 +1349,8 @@
     "googleLinkBody": "An account with this email already exists. Enter its password once to link Google sign-in. After that you can sign in with Google.",
     "googleLinkSubmit": "Link and sign in",
     "googleLinkCancel": "Use a different sign-in",
+    "googleSignedInAs": "Signed in with Google as {email}. Complete the details below. No password is needed.",
+    "googleUseEmailInstead": "Use email and password instead",
     "phoneHint": "International format (+94 77 123 4567). Optional for now.",
     "haveAccount": "Already have an account?",
     "noAccount": "No account yet?",

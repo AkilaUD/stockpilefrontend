@@ -135,10 +135,12 @@ export interface SupplierRegisterValues {
 export function validateSupplierRegistration(
   values: SupplierRegisterValues,
   t: Translate,
+  options: { googleSignedIn?: boolean } = {},
 ): FieldFailures {
   const failing: FieldFailures = {};
   checkEmail(values.email, t, failing);
-  checkPassword(values.password, t, failing);
+  // A Google-verified identity carries no password to check.
+  if (!options.googleSignedIn) checkPassword(values.password, t, failing);
   if (values.contactFirstName.trim().length === 0) failing.contactFirstName = t("nameRequired");
   if (values.contactLastName.trim().length === 0) failing.contactLastName = t("nameRequired");
   if (values.phone.trim().length === 0) failing.phone = t("phoneRequired");
@@ -155,7 +157,8 @@ export function validateReset(values: ResetValues, t: Translate): FieldFailures 
   checkPassword(values.newPassword, t, failing);
   /* Confirm is client-only UX (the backend contract has no confirm field); an
    * empty or different confirm is simply "the two passwords do not match". */
-  if (values.confirmPassword !== values.newPassword) failing.confirmPassword = t("passwordsDoNotMatch");
+  if (values.confirmPassword !== values.newPassword)
+    failing.confirmPassword = t("passwordsDoNotMatch");
   return failing;
 }
 
@@ -170,7 +173,8 @@ export function validatePasswordChange(values: PasswordChangeValues, t: Translat
   } else if (passwordErrors.password) {
     failing.newPassword = passwordErrors.password;
   }
-  if (values.confirmPassword !== values.newPassword) failing.confirmPassword = t("passwordsDoNotMatch");
+  if (values.confirmPassword !== values.newPassword)
+    failing.confirmPassword = t("passwordsDoNotMatch");
   return failing;
 }
 

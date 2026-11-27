@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateLogin, validatePasswordChange } from "./auth";
+import { validateLogin, validatePasswordChange, validateSupplierRegistration } from "./auth";
 
 const t = (key: string) => key;
 
@@ -30,5 +30,31 @@ describe("validatePasswordChange", () => {
     expect(failures.currentPassword).toBe("currentPasswordRequired");
     expect(failures.newPassword).toBe("passwordTooShort");
     expect(failures.confirmPassword).toBe("passwordsDoNotMatch");
+  });
+});
+
+describe("validateSupplierRegistration", () => {
+  const base = {
+    email: "",
+    password: "",
+    contactFirstName: "Ada",
+    contactLastName: "Lovelace",
+    phone: "+94771234567",
+    companyName: "Acme Apparel",
+    registrationNumber: "",
+    website: "",
+    categories: ["womens-wear"],
+  };
+
+  it("requires a password on the email path", () => {
+    const failures = validateSupplierRegistration({ ...base, email: "owner@acme.test" }, t);
+    expect(failures.password).toBe("passwordRequired");
+  });
+
+  it("skips the password rule when the account comes from Google", () => {
+    const failures = validateSupplierRegistration({ ...base, email: "owner@acme.test" }, t, {
+      googleSignedIn: true,
+    });
+    expect(failures).toEqual({});
   });
 });

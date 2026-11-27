@@ -17,6 +17,11 @@
  */
 
 import { PasswordInput } from "@/components/auth/password-input";
+import {
+  emailFromGoogleCredential,
+  GOOGLE_SIGN_IN_ENABLED,
+  GoogleSignInButton,
+} from "@/components/auth/google-sign-in-button";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -31,7 +36,11 @@ import {
   type SupplierRegisterValues,
   validateSupplierRegistration,
 } from "@/lib/validation/auth";
-import { clearDraftHandle, readDraftHandle, writeDraftHandle } from "@/lib/registration/draft-storage";
+import {
+  clearDraftHandle,
+  readDraftHandle,
+  writeDraftHandle,
+} from "@/lib/registration/draft-storage";
 
 /** One selectable department, server-supplied from the live category tree. */
 export interface DepartmentOption {
@@ -73,6 +82,8 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
   const [fieldErrors, setFieldErrors] = useState<FieldFailures>({});
   const [banner, setBanner] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  /** The Google ID token when the account is being created through Google; null for email + password. */
+  const [googleCredential, setGoogleCredential] = useState<string | null>(null);
 
   /*
    * Resumable registration (business-flows §3 "one resumable draft", api.md
@@ -107,7 +118,7 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
         // A value the visitor has already typed wins over the restored one: the
         // round trip is fast, but it must never overwrite live typing.
         const restore = (typed: string, saved: string | null | undefined): string =>
-          typed !== "" ? typed : saved ?? typed;
+          typed !== "" ? typed : (saved ?? typed);
         setValues((previous) => ({
           ...previous,
           email: restore(previous.email, state.prefill.email),
@@ -115,7 +126,10 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
           contactLastName: restore(previous.contactLastName, state.prefill.lastName),
           phone: restore(previous.phone, state.prefill.phone),
           companyName: restore(previous.companyName, state.prefill.companyName),
-          registrationNumber: restore(previous.registrationNumber, state.prefill.registrationNumber),
+          registrationNumber: restore(
+            previous.registrationNumber,
+            state.prefill.registrationNumber,
+          ),
           website: restore(previous.website, state.prefill.website),
           // The live taxonomy is the authority: a slug that no longer exists is
           // simply not ticked.
@@ -177,7 +191,10 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
           );
           if (completedRef.current) return;
           draftTokenRef.current = state.draftToken;
-          writeDraftHandle("supplier", { draftToken: state.draftToken, expiresAt: state.expiresAtUtc });
+          writeDraftHandle("supplier", {
+            draftToken: state.draftToken,
+            expiresAt: state.expiresAtUtc,
+          });
         } catch {
           /* best-effort autosave */
         }
@@ -202,7 +219,9 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
     (field: keyof SupplierRegisterValues) => (event: ChangeEvent<HTMLInputElement>) => {
       const value = event.target.value;
       setValues((previous) => ({ ...previous, [field]: value }));
-      setFieldErrors((previous) => (previous[field] ? { ...previous, [field]: undefined } : previous));
+      setFieldErrors((previous) =>
+        previous[field] ? { ...previous, [field]: undefined } : previous,
+      );
     };
 
   const toggleDepartment = (slug: string, checked: boolean): void => {
@@ -212,12 +231,33 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
         ? [...previous.categories, slug]
         : previous.categories.filter((existing) => existing !== slug),
     }));
-    setFieldErrors((previous) => (previous.categories ? { ...previous, categories: undefined } : previous));
+    setFieldErrors((previous) =>
+      previous.categories ? { ...previous, categories: undefined } : previous,
+    );
+  };
+
+  const onGoogleCredential = (credential: string): void => {
+    setBanner(null);
+    setGoogleCredential(credential);
+    setValues((previous) => ({
+      ...previous,
+      email: emailFromGoogleCredential(credential),
+      password: "",
+    }));
+    setFieldErrors((previous) => ({ ...previous, email: undefined, password: undefined }));
+  };
+
+  const useEmailInstead = (): void => {
+    setGoogleCredential(null);
+    setValues((previous) => ({ ...previous, email: "", password: "" }));
+    setFieldErrors((previous) => ({ ...previous, email: undefined, password: undefined }));
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const failures = validateSupplierRegistration(values, tValidation);
+    const failures = validateSupplierRegistration(values, tValidation, {
+      googleSignedIn: googleCredential !== null,
+    });
     setFieldErrors(failures);
     if (Object.values(failures).some(Boolean)) return;
 
@@ -227,7 +267,8 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
       const response = await authApi.registerSupplier(
         {
           email: values.email,
-          password: values.password,
+          password: googleCredential === null ? values.password : undefined,
+          googleCredential: googleCredential ?? undefined,
           contactFirstName: values.contactFirstName,
           contactLastName: values.contactLastName,
           phone: values.phone,
@@ -262,8 +303,37 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
 
   return (
     <form noValidate aria-busy={submitting} onSubmit={onSubmit} className="flex flex-col gap-5">
+      {GOOGLE_SIGN_IN_ENABLED &&
+        (googleCredential === null ? (
+          <div className="flex flex-col gap-5">
+            <GoogleSignInButton onCredential={onGoogleCredential} />
+            <div className="flex items-center gap-3 type-meta text-ink-muted">
+              <span aria-hidden className="h-px flex-1 bg-line" />
+              <span>{tAuth("googleOr")}</span>
+              <span aria-hidden className="h-px flex-1 bg-line" />
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2 rounded-md border border-line bg-surface-recessed p-4">
+            <p className="type-body-sm text-ink">
+              {tAuth("googleSignedInAs", { email: values.email })}
+            </p>
+            <button
+              type="button"
+              onClick={useEmailInstead}
+              disabled={submitting}
+              className="type-meta text-left text-ink underline underline-offset-2 hover:text-ink-strong"
+            >
+              {tAuth("googleUseEmailInstead")}
+            </button>
+          </div>
+        ))}
+
       {banner && (
-        <p role="alert" className="type-meta rounded-sm border border-danger/30 bg-danger/5 p-3 text-danger">
+        <p
+          role="alert"
+          className="type-meta rounded-sm border border-danger/30 bg-danger/5 p-3 text-danger"
+        >
           {banner}
         </p>
       )}
@@ -290,7 +360,11 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
         </FormField>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <FormField id={registrationId} label={tLabels("registrationNumber")} error={fieldErrors.registrationNumber}>
+          <FormField
+            id={registrationId}
+            label={tLabels("registrationNumber")}
+            error={fieldErrors.registrationNumber}
+          >
             {(control) => (
               <input
                 {...control}
@@ -398,31 +472,36 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
               value={values.email}
               onChange={setField("email")}
               disabled={submitting}
+              readOnly={googleCredential !== null}
               className={fieldControlClassName}
             />
           )}
         </FormField>
 
-        <FormField
-          id={passwordId}
-          label={tLabels("password")}
-          required
-          requiredText={tA11y("requiredField")}
-          error={fieldErrors.password}
-        >
-          {(control) => (
-            <PasswordInput
-              {...control}
-              autoComplete="new-password"
-              value={values.password}
-              onChange={setField("password")}
-              disabled={submitting}
-              className={fieldControlClassName}
-            />
-          )}
-        </FormField>
+        {googleCredential === null && (
+          <>
+            <FormField
+              id={passwordId}
+              label={tLabels("password")}
+              required
+              requiredText={tA11y("requiredField")}
+              error={fieldErrors.password}
+            >
+              {(control) => (
+                <PasswordInput
+                  {...control}
+                  autoComplete="new-password"
+                  value={values.password}
+                  onChange={setField("password")}
+                  disabled={submitting}
+                  className={fieldControlClassName}
+                />
+              )}
+            </FormField>
 
-        <PasswordStrength password={values.password} />
+            <PasswordStrength password={values.password} />
+          </>
+        )}
 
         <fieldset
           aria-invalid={fieldErrors.categories ? true : undefined}
@@ -438,7 +517,10 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
           <p className="type-meta text-ink-muted">{tAuth("supplierDepartmentsHint")}</p>
           <div className="mt-1 grid gap-2 sm:grid-cols-2">
             {departments.map((department) => (
-              <label key={department.slug} className="type-body-sm flex items-center gap-2 text-ink">
+              <label
+                key={department.slug}
+                className="type-body-sm flex items-center gap-2 text-ink"
+              >
                 <input
                   type="checkbox"
                   checked={values.categories.includes(department.slug)}
@@ -466,7 +548,10 @@ export function SupplierRegisterForm({ departments }: { departments: DepartmentO
 
       <p className="type-body-sm border-t border-line pt-4 text-ink-muted">
         {tAuth("supplierHaveAccount")}{" "}
-        <Link href="/supplier-login" className="font-medium text-ink underline underline-offset-2 hover:text-ink-strong">
+        <Link
+          href="/supplier-login"
+          className="font-medium text-ink underline underline-offset-2 hover:text-ink-strong"
+        >
           {tAuth("supplierLoginTitle")}
         </Link>
       </p>

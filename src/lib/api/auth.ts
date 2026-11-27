@@ -33,7 +33,10 @@ export interface RegisterRequestBody {
  */
 export interface RegisterSupplierRequestBody {
   email: string;
-  password: string;
+  /** Absent when the account is created through Google (`googleCredential`). */
+  password?: string;
+  /** A Google ID token; the server takes the email and identity from it and sets no password. */
+  googleCredential?: string;
   contactFirstName: string;
   contactLastName: string;
   phone: string;
@@ -227,16 +230,24 @@ export const authApi = {
   /** Prime the double-submit token before the first anonymous write (§1.10). */
   antiforgery: () => apiFetch<AntiforgeryTokenResponse>(`${AUTH_PATH}/antiforgery`),
   register: (body: RegisterRequestBody, csrfToken: string) =>
-    apiFetch<RegisterResponse>(`${AUTH_PATH}/register`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<RegisterResponse>(
+      `${AUTH_PATH}/register`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   /** Supplier self-registration — same anonymous, rate-limited shape as buyer register. */
   registerSupplier: (body: RegisterSupplierRequestBody, csrfToken: string) =>
-    apiFetch<RegisterResponse>(`${AUTH_PATH}/register/supplier`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<RegisterResponse>(
+      `${AUTH_PATH}/register/supplier`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   /**
    * Autosaves the NON-SECRET prefill of a staged registration (business-flows
    * §2/§3, api.md §2.1) and returns the draft state, including the
@@ -244,16 +255,24 @@ export const authApi = {
    * simply starts clean.
    */
   saveRegistrationDraft: (body: SaveRegistrationDraftBody, csrfToken: string) =>
-    apiFetch<RegistrationDraftStateResponse>(`${AUTH_PATH}/registration-drafts`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<RegistrationDraftStateResponse>(
+      `${AUTH_PATH}/registration-drafts`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   /** Hands back a stored draft's prefill; unknown, expired or retired tokens all 404. */
   resumeRegistrationDraft: (draftToken: string, csrfToken: string) =>
-    apiFetch<RegistrationDraftStateResponse>(`${AUTH_PATH}/registration-drafts/resume`, {
-      method: "POST",
-      body: JSON.stringify({ draftToken }),
-    }, { csrfToken }),
+    apiFetch<RegistrationDraftStateResponse>(
+      `${AUTH_PATH}/registration-drafts/resume`,
+      {
+        method: "POST",
+        body: JSON.stringify({ draftToken }),
+      },
+      { csrfToken },
+    ),
 
   // ---- Buyer wizard steps 2 / 4a / 4b (api.md §2.2) ---------------------------
 
@@ -262,41 +281,62 @@ export const authApi = {
 
   /** Updates the caller's professional profile (wizard step 2 submit). */
   updateProfile: (body: ProfileDraft, csrfToken: string) =>
-    apiFetch<ProfileResponse>(`${ME_PATH}/profile`, {
-      method: "PATCH",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<ProfileResponse>(
+      `${ME_PATH}/profile`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
 
   /** Gets the caller's UI/locale preferences (wizard step 4a read). */
   getPreferences: () => apiFetch<PreferencesResponse>(`${ME_PATH}/preferences`),
 
   /** Updates the caller's UI/locale preferences (wizard step 4a submit). */
   updatePreferences: (body: PreferencesDraft, csrfToken: string) =>
-    apiFetch<PreferencesResponse>(`${ME_PATH}/preferences`, {
-      method: "PATCH",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<PreferencesResponse>(
+      `${ME_PATH}/preferences`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
 
   /** Gets the caller's per-channel notification preferences (wizard step 4b read). */
-  getNotificationPreferences: () => apiFetch<NotificationPreferencesResponse>(`${ME_PATH}/notification-preferences`),
+  getNotificationPreferences: () =>
+    apiFetch<NotificationPreferencesResponse>(`${ME_PATH}/notification-preferences`),
 
   /** Updates the caller's per-channel notification preferences (wizard step 4b submit). */
   updateNotificationPreferences: (body: NotificationPreferencesDraft, csrfToken: string) =>
-    apiFetch<NotificationPreferencesResponse>(`${ME_PATH}/notification-preferences`, {
-      method: "PATCH",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<NotificationPreferencesResponse>(
+      `${ME_PATH}/notification-preferences`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
 
   login: (body: LoginRequestBody, csrfToken: string) =>
-    apiFetch<LoginResponse>(`${AUTH_PATH}/login`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<LoginResponse>(
+      `${AUTH_PATH}/login`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   googleLogin: (body: GoogleLoginRequestBody, csrfToken: string) =>
-    apiFetch<LoginResponse>(`${AUTH_PATH}/google`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<LoginResponse>(
+      `${AUTH_PATH}/google`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   /**
    * Rotates the refresh cookie and re-signs the session — login-shaped (1.40).
    * Callers bring the newest token they hold; if it is stale the call answers
@@ -315,21 +355,41 @@ export const authApi = {
   revokeSession: (sessionId: string, csrfToken: string) =>
     apiFetch<void>(`${AUTH_PATH}/sessions/${sessionId}`, { method: "DELETE" }, { csrfToken }),
   passwordResetRequest: (body: PasswordResetRequest, csrfToken: string) =>
-    apiFetch<PasswordResetRequestedResponse>(`${AUTH_PATH}/password/reset-request`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<PasswordResetRequestedResponse>(
+      `${AUTH_PATH}/password/reset-request`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   passwordResetComplete: (body: PasswordResetComplete, csrfToken: string) =>
-    apiFetch<PasswordResetCompleteResponse>(`${AUTH_PATH}/password/reset`, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }, { csrfToken }),
+    apiFetch<PasswordResetCompleteResponse>(
+      `${AUTH_PATH}/password/reset`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+      { csrfToken },
+    ),
   passwordChange: (body: { currentPassword: string; newPassword: string }, csrfToken: string) =>
-    apiFetch<void>(`${AUTH_PATH}/password/change`, { method: "POST", body: JSON.stringify(body) }, { csrfToken }),
+    apiFetch<void>(
+      `${AUTH_PATH}/password/change`,
+      { method: "POST", body: JSON.stringify(body) },
+      { csrfToken },
+    ),
   verifyEmail: (body: EmailVerifyRequest, csrfToken: string) =>
-    apiFetch<EmailVerifyResponse>(`${AUTH_PATH}/email/verify`, { method: "POST", body: JSON.stringify(body) }, { csrfToken }),
+    apiFetch<EmailVerifyResponse>(
+      `${AUTH_PATH}/email/verify`,
+      { method: "POST", body: JSON.stringify(body) },
+      { csrfToken },
+    ),
   resendVerification: (csrfToken: string) =>
-    apiFetch<EmailVerifyResponse>(`${AUTH_PATH}/email/verify/resend`, { method: "POST" }, { csrfToken }),
+    apiFetch<EmailVerifyResponse>(
+      `${AUTH_PATH}/email/verify/resend`,
+      { method: "POST" },
+      { csrfToken },
+    ),
 };
 
 export const healthApi = {
