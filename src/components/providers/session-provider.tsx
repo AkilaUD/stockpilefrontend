@@ -26,7 +26,12 @@
  */
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { authApi, type AuthSessionResponse, type LoginRequestBody } from "@/lib/api";
+import {
+  authApi,
+  type AuthSessionResponse,
+  type GoogleLoginRequestBody,
+  type LoginRequestBody,
+} from "@/lib/api";
 import { ApiClientError } from "@/lib/api/envelope";
 
 export type SessionStatus = "loading" | "signedOut" | "signedIn";
@@ -49,6 +54,8 @@ interface SessionContextValue {
   storeMintedToken: (token: string) => void;
   /** POST /auth/login; on success stores the user AND the response's fresh token. */
   login: (body: LoginRequestBody) => Promise<AuthSessionResponse>;
+  /** POST /auth/google — same session outcome as login; may answer GOOGLE_LINK_REQUIRED first. */
+  loginWithGoogle: (body: GoogleLoginRequestBody) => Promise<AuthSessionResponse>;
   /** POST /auth/logout. Clears local state ONLY after the server confirms — an offline logout that only looked successful would be a fake. */
   logout: () => Promise<void>;
   /** POST /auth/refresh — rotates the refresh cookie and re-signs the session. */
@@ -144,6 +151,18 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     [csrfToken],
   );
 
+  const loginWithGoogle = useCallback(
+    async (body: GoogleLoginRequestBody): Promise<AuthSessionResponse> => {
+      const token = await csrfToken();
+      const response = await authApi.googleLogin(body, token);
+      tokenRef.current = response.requestToken;
+      setUser(response.user);
+      setStatus("signedIn");
+      return response.user;
+    },
+    [csrfToken],
+  );
+
   const logout = useCallback(async (): Promise<void> => {
     await authApi.logout(await csrfToken());
     tokenRef.current = null;
@@ -161,7 +180,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <SessionContext.Provider
-      value={{ status, user, csrfToken, storeMintedToken, login, logout, refresh }}
+      value={{ status, user, csrfToken, storeMintedToken, login, loginWithGoogle, logout, refresh }}
     >
       {children}
     </SessionContext.Provider>

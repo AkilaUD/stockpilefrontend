@@ -125,6 +125,17 @@ export interface LoginRequestBody {
   password: string;
 }
 
+/**
+ * Google sign-in (api.md §2.1 `POST /auth/google`). `credential` is the ID token
+ * from the Google sign-in button; the API verifies it. `password` is sent only
+ * when the API answered `GOOGLE_LINK_REQUIRED` and the visitor has confirmed the
+ * password of the existing account once.
+ */
+export interface GoogleLoginRequestBody {
+  credential: string;
+  password?: string;
+}
+
 export interface PasswordResetRequest {
   email: string;
 }
@@ -278,6 +289,11 @@ export const authApi = {
 
   login: (body: LoginRequestBody, csrfToken: string) =>
     apiFetch<LoginResponse>(`${AUTH_PATH}/login`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }, { csrfToken }),
+  googleLogin: (body: GoogleLoginRequestBody, csrfToken: string) =>
+    apiFetch<LoginResponse>(`${AUTH_PATH}/google`, {
       method: "POST",
       body: JSON.stringify(body),
     }, { csrfToken }),

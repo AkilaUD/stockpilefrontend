@@ -62,11 +62,14 @@ const cspEnabled = process.env.NODE_ENV === "production";
 function buildPolicy(nonce: string): string {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'`,
+    // Google sign-in (GoogleSignInButton): the Identity Services script, its
+    // button iframe and the credential exchange. Nothing else from Google.
+    `script-src 'self' 'nonce-${nonce}' https://accounts.google.com`,
     `style-src 'self' 'nonce-${nonce}'`,
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://*.gstatic.com",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://accounts.google.com",
+    "frame-src https://accounts.google.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
