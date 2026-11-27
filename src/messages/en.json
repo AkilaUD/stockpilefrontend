@@ -12,6 +12,8 @@
     "openMenu": "Open menu",
     "loading": "Loading",
     "requiredField": "required",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "sortAscending": "Sorted ascending",
     "sortDescending": "Sorted descending",
     "notifications": "Notifications"

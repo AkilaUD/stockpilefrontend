@@ -99,6 +99,58 @@ def slugify(sku: str) -> str:
     return sku.lower().replace("/", "-").replace(" ", "-")
 
 
+# Per-category defaults: (lead time days, MOQ). MOQ is expressed in the product's unit.
+CATEGORY_TERMS = {
+    "fabric": (21, 500),
+    "trims": (14, 1000),
+    "packing": (10, 5000),
+    "machines": (30, 1),
+    "constructions": (7, 1),
+    "w-offs": (3, 100),
+    "services": (7, 1),
+    "non-production-items": (7, 10),
+    "back-offices-in-sl": (14, 1),
+    "factory-for-sale": (30, 1),
+    "thread-shop": (7, 100),
+    "erp-support": (14, 1),
+    "finance-and-taxation": (3, 1),
+}
+
+# Product-specific apparel specs, keyed by SKU. Numeric labels (GSM, Width (cm))
+# are stored as numbers by the seeder so buyers can sort and compare them.
+SKU_SPECS = {
+    "COT-JERSEY-180": [("Composition", "100% cotton"), ("GSM", "180"), ("Width (cm)", "180"), ("Construction", "Single jersey knit"), ("Colour", "Solid dyed")],
+    "POLY-INTERLOCK-220": [("Composition", "100% polyester"), ("GSM", "220"), ("Width (cm)", "170"), ("Construction", "Interlock knit"), ("Colour", "Solid dyed")],
+    "LINEN-BLEND-SHIRTING": [("Composition", "55% linen, 45% cotton"), ("GSM", "140"), ("Width (cm)", "145"), ("Construction", "Plain weave"), ("Colour", "Yarn dyed")],
+    "RIB-1X1-CUFF": [("Composition", "95% cotton, 5% elastane"), ("GSM", "240"), ("Width (cm)", "90"), ("Construction", "1x1 rib knit"), ("Colour", "Solid dyed")],
+    "DENIM-11OZ": [("Composition", "98% cotton, 2% elastane"), ("GSM", "370"), ("Width (cm)", "150"), ("Construction", "3/1 twill weave"), ("Colour", "Indigo")],
+    "YKK-COIL-5": [("Trim Type", "Zipper"), ("Size", "#5 coil"), ("Finish", "Metal-look")],
+    "BTN-4H-18L": [("Trim Type", "Button"), ("Size", "18L (11.5 mm)"), ("Finish", "Matt")],
+    "WOVEN-LABEL-MAIN": [("Trim Type", "Label"), ("Size", "Custom"), ("Finish", "Damask woven")],
+    "CARE-LABEL-SET": [("Trim Type", "Label"), ("Size", "Standard care set"), ("Finish", "Printed satin")],
+    "ELASTIC-WAIST-25MM": [("Trim Type", "Elastic"), ("Size", "25 mm"), ("Finish", "Knitted")],
+    "POLYBAG-CLEAR-L": [("Packing Type", "Poly bag"), ("Dimensions", "45 x 60 cm"), ("Finish", "Self-adhesive seal")],
+    "HANGER-ADULT": [("Packing Type", "Hanger"), ("Dimensions", "42 cm"), ("Finish", "Notched")],
+    "TISSUE-SHEETS": [("Packing Type", "Tissue"), ("Dimensions", "50 x 75 cm"), ("Finish", "Acid free")],
+    "EXPORT-CARTON": [("Packing Type", "Carton"), ("Dimensions", "60 x 40 x 40 cm"), ("Finish", "5-ply")],
+    "SNGL-NEEDLE-LOCK": [("Machine Type", "Lockstitch"), ("Condition", "New"), ("Power (V)", "220")],
+    "OVERLOCK-4TH": [("Machine Type", "Overlock"), ("Condition", "New"), ("Power (V)", "220")],
+    "COVERSTITCH": [("Machine Type", "Coverstitch"), ("Condition", "New"), ("Power (V)", "220")],
+    "FUSING-PRESS": [("Machine Type", "Fusing press"), ("Condition", "New"), ("Power (V)", "380")],
+    "POLY-CORE-40-2": [("Thread Type", "Poly-core spun"), ("Thread Count", "40/2"), ("Length (m)", "5000")],
+    "EMBROIDERY-RAYON": [("Thread Type", "Rayon embroidery"), ("Thread Count", "120/2"), ("Length (m)", "1000")],
+    "OVERLOCK-TEX-27": [("Thread Type", "Polyester overlock"), ("Thread Count", "Tex 27"), ("Length (m)", "5000")],
+}
+
+
+def apparel_specs(cat: str, sku: str, unit: str) -> list[dict]:
+    lead_time, moq = CATEGORY_TERMS[cat]
+    specs = [{"label": label, "value": value} for label, value in SKU_SPECS.get(sku, [])]
+    specs.append({"label": "MOQ", "value": str(moq)})
+    specs.append({"label": "Lead Time Days", "value": str(lead_time)})
+    return specs
+
+
 def main() -> None:
     cat_name = {s: n for s, n in CATEGORIES}
     suppliers_by_slug = {s[0]: s for s in SUPPLIERS}
@@ -169,8 +221,9 @@ def main() -> None:
                     {"label": "Primary Material", "value": material},
                     {"label": "Brand", "value": "ApparelDotz Sample"},
                     {"label": "Country of Origin", "value": "Sri Lanka"},
+                    *apparel_specs(cat, sku, unit),
                 ],
-                "leadTimeDays": None,
+                "leadTimeDays": CATEGORY_TERMS[cat][0],
                 "unit": unit,
                 "material": material,
                 "warranty": "N/A",
