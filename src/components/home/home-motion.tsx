@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { ensureGsap, killScrollTriggersById, prefersReducedMotion } from "@/lib/motion/gsap";
+import { ensureGsap, killScrollTriggersById, prefersReducedMotion, ScrollTrigger } from "@/lib/motion/gsap";
+
+/** Bottom edge of the sticky site header plus breathing room, in px. */
+function headerOffset(): number {
+  const header = document.querySelector<HTMLElement>("header.sticky");
+  return Math.round((header?.getBoundingClientRect().height ?? 96) + 16);
+}
 
 /**
  * Homepage motion island — GSAP only on the public home route.
@@ -20,6 +26,22 @@ export function HomeMotion() {
     const prefix = "home-motion";
     let ctx: ReturnType<typeof gsap.context> | null = null;
     let raf = 0;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+
+    /*
+     * The page streams in (Suspense sections, next/image, web fonts), so the
+     * document height keeps changing after the pin is measured. Re-measure on
+     * every layout change, debounced, otherwise the pin fires at a stale
+     * offset and overlays the section above it.
+     */
+    const scheduleRefresh = () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    };
+    const resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver.observe(document.body);
+    window.addEventListener("load", scheduleRefresh);
+    void document.fonts?.ready.then(scheduleRefresh);
 
     raf = requestAnimationFrame(() => {
       ctx = gsap.context(() => {
@@ -56,7 +78,9 @@ export function HomeMotion() {
 
         /* -------------------------------- workflow pin + comparison peak */
         const pin = document.querySelector<HTMLElement>("[data-workflow-pin]");
-        if (pin && window.matchMedia("(min-width: 1024px)").matches) {
+        // Pin only when the whole section fits beside the header; on short
+        // viewports a pinned block taller than the screen would be clipped.
+        if (pin && window.matchMedia("(min-width: 1024px) and (min-height: 820px)").matches) {
           const steps = pin.querySelectorAll<HTMLElement>("[data-workflow-step]");
           const rows = pin.querySelectorAll<HTMLElement>("[data-compare-row]");
           const peak = pin.querySelector<HTMLElement>("[data-comparison-peak]");
@@ -68,11 +92,14 @@ export function HomeMotion() {
             scrollTrigger: {
               id: `${prefix}-workflow`,
               trigger: pin,
-              start: "top 15%",
+              // Start just under the sticky header; recomputed on every refresh
+              // so late-streaming sections never leave the pin offset.
+              start: () => `top ${headerOffset()}px`,
               end: "+=220%",
               pin: true,
               scrub: 0.65,
               anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -164,6 +191,9 @@ export function HomeMotion() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(refreshTimer);
+      resizeObserver.disconnect();
+      window.removeEventListener("load", scheduleRefresh);
       ctx?.revert();
       killScrollTriggersById(prefix);
     };

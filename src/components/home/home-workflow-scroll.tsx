@@ -42,7 +42,7 @@ export function HomeWorkflowScroll({
   deskImageAlt,
 }: HomeWorkflowScrollProps) {
   return (
-    <section data-workflow-pin data-home-reveal>
+    <section data-workflow-pin data-home-reveal className="bg-surface-page">
       <header className="max-w-2xl">
         <p className="type-label text-ink-muted">{eyebrow}</p>
         <h2 className="type-display-md mt-2 text-ink">{title}</h2>

@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { formatMoney } from "@/lib/money";
 import type { ProductListItem } from "@/lib/api/catalogue";
 import { imageUrl } from "@/lib/media-url";
-import { categoryHref } from "@/lib/navigation/navigation";
+import { DEPARTMENT_PHOTOS, categoryHref } from "@/lib/navigation/navigation";
 import { StatusPill, type StatusTone } from "@/components/ui/status-pill";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { cx, type ClassValue } from "@/lib/cx";
@@ -29,7 +29,10 @@ const STOCK_TONES: Record<string, StatusTone> = {
 };
 
 export function ProductCard({ item, locale, priceOnRequest, minOrderLabel, stockLabel, className }: ProductCardProps) {
-  const src = imageUrl(item.image?.srcset);
+  // Products without their own photo borrow their department's photography
+  // (category slugs are full paths; the first segment is the department).
+  const department = item.category?.slug?.split("/")[0];
+  const src = imageUrl(item.image?.srcset) ?? (department ? DEPARTMENT_PHOTOS[department] : undefined);
   const price = item.price;
   const pricePublic = price?.state === "Public" && price.amount != null;
 
