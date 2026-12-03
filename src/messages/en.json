@@ -175,19 +175,18 @@
       "flowLabel": "World 1st Apparel supplier Base"
     },
     "ribbon": {
-      "title": "How it works",
       "steps": {
         "0": {
           "label": "List",
-          "title": "Build your materials list"
+          "title": "Add your materials or services"
         },
         "1": {
           "label": "RFQ",
-          "title": "Send one request"
+          "title": "Publish your products or services"
         },
         "2": {
           "label": "Order",
-          "title": "Compare and buy"
+          "title": "Find order for my products or services"
         }
       }
     },
