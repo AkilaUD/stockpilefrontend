@@ -1742,6 +1742,7 @@
       "clearFilters": "පෙරහන් ඉවත් කරන්න",
       "searchEcho": "“{query}” සඳහා ගැළපේ",
       "sortLabel": "අනුපිළිවෙල",
+      "departmentsLabel": "අංශ",
       "count": "{count, plural, =0 {නිෂ්පාදන නැත} one {නිෂ්පාදන # ක්} other {නිෂ්පාදන # ක්}}",
       "verifiedOnly": "සත්‍යාපිත සැපයුම්කරුවන් පමණි",
       "inStockOnly": "තොගයේ ඇති ඒවා පමණි"

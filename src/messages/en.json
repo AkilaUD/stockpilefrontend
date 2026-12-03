@@ -1751,6 +1751,7 @@
       "clearFilters": "Clear filters",
       "searchEcho": "Matching “{query}”",
       "sortLabel": "Sort",
+      "departmentsLabel": "Departments",
       "count": "{count, plural, =0 {No products} one {# product} other {# products}}",
       "verifiedOnly": "Verified suppliers only",
       "inStockOnly": "In stock only"

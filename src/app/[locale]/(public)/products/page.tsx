@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getProductListing } from "@/lib/api/catalogue-server";
-import type { SortKey } from "@/lib/api/catalogue";
+import { getCategoryTree, getProductListing } from "@/lib/api/catalogue-server";
+import type { CategoryNode, SortKey } from "@/lib/api/catalogue";
+import { sortDepartments } from "@/lib/navigation/navigation";
 import { SORT_KEYS } from "@/lib/api/catalogue";
 import { ProductCard } from "@/components/catalogue/product-card";
 import { Pagination } from "@/components/catalogue/pagination";
@@ -61,6 +62,18 @@ export default async function ProductsPage({
 
   const data = await getProductListing({ category, q, sort, verifiedOnly, inStockOnly, page });
 
+  // Department filters are the live root categories. A failed tree read leaves the
+  // listing usable without the chips rather than failing the whole page.
+  let departments: CategoryNode[] = [];
+  try {
+    departments = sortDepartments(await getCategoryTree());
+  } catch (error) {
+    console.error(
+      "[products] category tree read failed; rendering without department filters:",
+      error,
+    );
+  }
+
   const baseParams: Record<string, string | undefined> = {
     category,
     q,
@@ -91,12 +104,42 @@ export default async function ProductsPage({
         {filtersActive && (
           <>
             {" · "}
-            <Link href="/products" className="font-medium text-ink underline underline-offset-4 hover:text-ink-accent">
+            <Link
+              href="/products"
+              className="font-medium text-ink underline underline-offset-4 hover:text-ink-accent"
+            >
               {t("clearFilters")}
             </Link>
           </>
         )}
       </p>
+
+      {departments.length > 0 && (
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={t("departmentsLabel")}
+        >
+          {departments.map((department) => {
+            const active = category === department.slug;
+            return (
+              <Link
+                key={department.slug}
+                href={hrefWith({ category: active ? undefined : department.slug })}
+                aria-pressed={active}
+                className={cx(
+                  "type-meta rounded-full border px-3 py-1.5 transition-colors duration-instant ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  active
+                    ? "border-ink-strong bg-surface-recessed text-ink"
+                    : "border-line text-ink-muted hover:border-line-strong hover:text-ink",
+                )}
+              >
+                {department.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
         <div className="flex flex-wrap items-center gap-1" aria-label={t("sortLabel")}>
@@ -107,7 +150,9 @@ export default async function ProductsPage({
               aria-current={sort === key ? "true" : undefined}
               className={cx(
                 "type-meta rounded-sm px-2.5 py-1.5 transition-colors duration-instant ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                sort === key ? "bg-brand-primary/15 font-semibold text-ink" : "text-ink-muted hover:text-ink",
+                sort === key
+                  ? "bg-brand-primary/15 font-semibold text-ink"
+                  : "text-ink-muted hover:text-ink",
               )}
             >
               {tSort(key)}
@@ -152,7 +197,9 @@ export default async function ProductsPage({
         <>
           {t("lede")}
           {q && (
-            <span className="mt-2 block type-body-sm text-ink-muted">{t("searchEcho", { query: q })}</span>
+            <span className="mt-2 block type-body-sm text-ink-muted">
+              {t("searchEcho", { query: q })}
+            </span>
           )}
         </>
       }
@@ -178,7 +225,9 @@ export default async function ProductsPage({
               locale={locale}
               priceOnRequest={tProduct("priceOnRequest")}
               minOrderLabel={
-                item.minOrderQuantity != null ? tProduct("minOrder", { quantity: item.minOrderQuantity }) : undefined
+                item.minOrderQuantity != null
+                  ? tProduct("minOrder", { quantity: item.minOrderQuantity })
+                  : undefined
               }
               stockLabel={stockLabel}
             />
