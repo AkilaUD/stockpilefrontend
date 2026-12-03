@@ -86,7 +86,6 @@ export const HUB_LINKS: NavLink[] = [
 export const SUPPLIER_LINKS: NavLink[] = [
   { labelKey: "supplierLogin", href: "/supplier-login" },
   { labelKey: "supplierRegistration", href: "/supplier-register" },
-  { labelKey: "requestForQuote", href: "/rfq" },
 ];
 
 /** Mobile drawer quick links. */

@@ -25,20 +25,26 @@ export async function HomeHero({ locale, stats }: { locale: string; stats: HeroS
   // Quick links under the stats. Routes that have a page go there; the rest open
   // a product search on the label's keyword until a dedicated page exists.
   const quickLinks = [
-    { label: t("quickLinks.openOrderQtys"), href: "/products?q=open%20order" },
-    { label: t("quickLinks.factories"), href: "/products?q=factory" },
-    { label: t("quickLinks.internships"), href: "/careers" },
-    { label: t("quickLinks.freelance"), href: categoryHref("services") },
+    { label: t("hero.quickLinks.openOrderQtys"), href: "/products?q=open%20order" },
+    { label: t("hero.quickLinks.factories"), href: "/products?q=factory" },
+    { label: t("hero.quickLinks.internships"), href: "/careers" },
+    { label: t("hero.quickLinks.freelance"), href: categoryHref("services") },
   ];
   const freelanceItems = [
     {
-      label: t("quickLinks.patternMaking"),
+      label: t("hero.quickLinks.patternMaking"),
       href: `/products?q=${encodeURIComponent("pattern making")}`,
     },
-    { label: t("quickLinks.costing"), href: `/products?q=${encodeURIComponent("costing")}` },
-    { label: t("quickLinks.erpSupport"), href: `/products?q=${encodeURIComponent("ERP support")}` },
-    { label: t("quickLinks.itSupport"), href: `/products?q=${encodeURIComponent("IT support")}` },
-    { label: t("quickLinks.training"), href: `/products?q=${encodeURIComponent("training")}` },
+    { label: t("hero.quickLinks.costing"), href: `/products?q=${encodeURIComponent("costing")}` },
+    {
+      label: t("hero.quickLinks.erpSupport"),
+      href: `/products?q=${encodeURIComponent("ERP support")}`,
+    },
+    {
+      label: t("hero.quickLinks.itSupport"),
+      href: `/products?q=${encodeURIComponent("IT support")}`,
+    },
+    { label: t("hero.quickLinks.training"), href: `/products?q=${encodeURIComponent("training")}` },
   ];
 
   const statCells = stats
@@ -139,7 +145,7 @@ export async function HomeHero({ locale, stats }: { locale: string; stats: HeroS
                 </li>
               ))}
             </ul>
-            <ul className="flex flex-wrap gap-2" aria-label={t("quickLinks.freelance")}>
+            <ul className="flex flex-wrap gap-2" aria-label={t("hero.quickLinks.freelance")}>
               {freelanceItems.map((item) => (
                 <li key={item.href}>
                   <Link

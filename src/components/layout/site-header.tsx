@@ -19,7 +19,10 @@ export async function SiteHeader() {
   try {
     tree = await getCategoryTree();
   } catch (error) {
-    console.error("[site-header] category tree read failed; rendering header without departments:", error);
+    console.error(
+      "[site-header] category tree read failed; rendering header without departments:",
+      error,
+    );
   }
 
   return (
@@ -67,7 +70,10 @@ export async function SiteHeader() {
             <LazyCommandSearch />
           </div>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <nav aria-label={a11y("mainNavigation")} className="hidden items-center gap-x-4 xl:flex">
+            <nav
+              aria-label={a11y("mainNavigation")}
+              className="hidden items-center gap-x-4 xl:flex"
+            >
               {SUPPLIER_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -110,12 +116,6 @@ export async function SiteHeader() {
               );
             })}
           </nav>
-          <Link
-            href="/rfq"
-            className="hidden h-[50px] shrink-0 items-center bg-brand-primary px-4 type-body-sm font-semibold text-ink-on-signal transition-colors duration-instant ease-standard hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus md:flex"
-          >
-            {nav("requestForQuote")}
-          </Link>
         </div>
       </div>
     </header>
