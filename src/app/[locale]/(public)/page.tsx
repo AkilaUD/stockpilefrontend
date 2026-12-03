@@ -34,7 +34,11 @@ import { Skeleton } from "@/components/ui/skeleton";
  * example comparison stays labelled. No invented metrics.
  */
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
   return {
@@ -95,12 +99,16 @@ async function BuilderSection() {
 async function MosaicSection({ locale }: { locale: string }) {
   const tree = await safeRead(() => getCategoryTree());
   if (!tree) return null;
-  const departments = sortDepartments(tree).slice(0, 8);
+  // Every root department gets a tile: the section lists the full catalogue,
+  // so no department is hidden behind an arbitrary cut-off.
+  const departments = sortDepartments(tree);
   return <HomeDepartmentMosaic locale={locale} departments={departments} />;
 }
 
 async function RegisterSection({ locale }: { locale: string }) {
-  const listing = await safeRead(() => getProductListing({ sort: "newest", page: 1, pageSize: 10 }));
+  const listing = await safeRead(() =>
+    getProductListing({ sort: "newest", page: 1, pageSize: 10 }),
+  );
   if (!listing || listing.items.length === 0) return null;
   return <NewestProducts locale={locale} items={listing.items} />;
 }
