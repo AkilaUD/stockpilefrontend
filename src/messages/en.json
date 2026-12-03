@@ -172,6 +172,17 @@
       "supplierCta": "Join as a supplier",
       "browseCta": "Browse products and services",
       "proofLine": "Free for buyers · Apparel materials and services · Order when a quote fits",
+      "quickLinks": {
+        "openOrderQtys": "Open order qtys",
+        "factories": "Factories for rent or sale",
+        "internships": "Internships",
+        "freelance": "Freelance works",
+        "patternMaking": "Pattern making",
+        "costing": "Costing",
+        "erpSupport": "ERP support",
+        "itSupport": "IT support",
+        "training": "Training"
+      },
       "flowLabel": "World 1st Apparel supplier Base"
     },
     "ribbon": {

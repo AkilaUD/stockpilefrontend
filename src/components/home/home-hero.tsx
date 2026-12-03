@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonClassName } from "@/components/ui/button";
+import { categoryHref } from "@/lib/navigation/navigation";
 import { HeroSearch } from "./hero-search";
 
 export interface HeroStats {
@@ -18,14 +19,27 @@ export interface HeroStats {
  * `data-surface="dark"` re-roles ink tokens; use text-ink / text-ink-muted.
  * Branding/copy comes from ApparelDotz i18n keys.
  */
-export async function HomeHero({
-  locale,
-  stats,
-}: {
-  locale: string;
-  stats: HeroStats | null;
-}) {
+export async function HomeHero({ locale, stats }: { locale: string; stats: HeroStats | null }) {
   const t = await getTranslations({ locale, namespace: "home" });
+
+  // Quick links under the stats. Routes that have a page go there; the rest open
+  // a product search on the label's keyword until a dedicated page exists.
+  const quickLinks = [
+    { label: t("quickLinks.openOrderQtys"), href: "/products?q=open%20order" },
+    { label: t("quickLinks.factories"), href: "/products?q=factory" },
+    { label: t("quickLinks.internships"), href: "/careers" },
+    { label: t("quickLinks.freelance"), href: categoryHref("services") },
+  ];
+  const freelanceItems = [
+    {
+      label: t("quickLinks.patternMaking"),
+      href: `/products?q=${encodeURIComponent("pattern making")}`,
+    },
+    { label: t("quickLinks.costing"), href: `/products?q=${encodeURIComponent("costing")}` },
+    { label: t("quickLinks.erpSupport"), href: `/products?q=${encodeURIComponent("ERP support")}` },
+    { label: t("quickLinks.itSupport"), href: `/products?q=${encodeURIComponent("IT support")}` },
+    { label: t("quickLinks.training"), href: `/products?q=${encodeURIComponent("training")}` },
+  ];
 
   const statCells = stats
     ? [
@@ -80,11 +94,17 @@ export async function HomeHero({
           </div>
 
           <div data-hero-reveal className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#materials-list" className={buttonClassName({ variant: "primary", size: "lg" })}>
+            <a
+              href="#materials-list"
+              className={buttonClassName({ variant: "primary", size: "lg" })}
+            >
               {t("ledger.startList")}
               <ArrowDown className="size-4" aria-hidden />
             </a>
-            <Link href="/products" className={buttonClassName({ variant: "secondary", size: "lg" })}>
+            <Link
+              href="/products"
+              className={buttonClassName({ variant: "secondary", size: "lg" })}
+            >
               {t("hero.browseCta")}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -105,6 +125,33 @@ export async function HomeHero({
               ))}
             </dl>
           ) : null}
+
+          <div data-hero-reveal className="mt-4 flex flex-col gap-3">
+            <ul className="flex flex-wrap gap-2">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={buttonClassName({ variant: "secondary", size: "sm" })}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="flex flex-wrap gap-2" aria-label={t("quickLinks.freelance")}>
+              {freelanceItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="type-meta rounded-sm border border-line px-2.5 py-1 text-ink-muted hover:text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

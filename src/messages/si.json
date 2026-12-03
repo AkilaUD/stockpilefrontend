@@ -172,6 +172,17 @@
       "supplierCta": "සැපයුම්කරුවෙකු ලෙස එකතු වන්න",
       "browseCta": "Browse products and services",
       "proofLine": "ගැනුම්කරුවන්ට නොමිලේ · එක ඉල්ලීමක්, මිල ගණන් බොහොමයක් · ගැළපෙන මිල ගණනක් ඇති විට පමණක් ඇණවුම් කරන්න",
+      "quickLinks": {
+        "openOrderQtys": "විවෘත ඇණවුම් ප්‍රමාණ",
+        "factories": "කුලියට හෝ විකිණීමට කර්මාන්තශාලා",
+        "internships": "ඉන්ටර්න්ෂිප්",
+        "freelance": "ෆ්‍රීලෑන්ස් වැඩ",
+        "patternMaking": "රටා නිර්මාණය",
+        "costing": "පිරිවැය ගණනය",
+        "erpSupport": "ERP සහාය",
+        "itSupport": "IT සහාය",
+        "training": "පුහුණුව"
+      },
       "flowLabel": "World 1st Apparel supplier Base"
     },
     "ribbon": {
